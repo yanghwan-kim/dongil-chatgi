@@ -163,6 +163,10 @@
   .share{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:4px}
   .share button{height:52px;border-radius:14px;border:1px solid var(--line);background:#fff;font-weight:600;font-size:14.5px;color:var(--title)}
   .share .kakao{background:#FEE500;border-color:#FEE500;color:#191919}
+  .share{grid-template-columns:repeat(4,1fr)}
+  .share .video{position:relative;background:var(--navy);border-color:var(--navy);color:var(--gold-2)}
+  .share .video em{position:absolute;top:-9px;right:8px;font-style:normal;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:linear-gradient(135deg,#F7C948,#E9A21F);color:var(--navy)}
+  @media (max-width:640px){.share{grid-template-columns:repeat(2,1fr)}}
   .toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);opacity:0;background:var(--navy);color:#fff;padding:12px 20px;border-radius:999px;font-size:14px;transition:.3s;pointer-events:none;z-index:99}
   .toast.show{opacity:1;transform:translate(-50%,0)}
   .again{display:block;text-align:center;margin-top:20px;font-size:14.5px;color:var(--ink-2);text-decoration:underline}
@@ -392,6 +396,7 @@
         <button class="kakao" type="button" data-msg="카카오톡 공유는 개발 단계에서 연결됩니다">💬 카카오톡</button>
         <button type="button" id="copyBtn">🔗 링크 복사</button>
         <button type="button" data-msg="이미지 저장은 개발 단계에서 연결됩니다">🖼️ 이미지 저장</button>
+        <button class="video" type="button" data-msg="15초 결과 영상 만들기는 준비 중이에요 🎬">🎬 15초 영상<em>준비 중</em></button>
       </div>
       <a href="돈길찾기_메인페이지_시안.html#start" class="again">다른 사람 사주 보기</a>
     </section>
