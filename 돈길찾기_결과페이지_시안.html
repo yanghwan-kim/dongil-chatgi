@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>나의 돈길 리포트 | 돈길찾기</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Song+Myung&family=Cormorant+Garamond:wght@500;600;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  @font-face{font-family:"MaruBuri";font-weight:400;font-display:swap;src:url(https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-Regular.woff2) format("woff2")}
+  @font-face{font-family:"MaruBuri";font-weight:600;font-display:swap;src:url(https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-SemiBold.woff2) format("woff2")}
+  @font-face{font-family:"MaruBuri";font-weight:700 900;font-display:swap;src:url(https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-Bold.woff2) format("woff2")}
+  :root{
+    --navy:#0F1E3D;--navy-2:#16294F;--title:#1B2B52;--accent:#C98A1B;
+    --gold:#C9A24B;--gold-2:#E2C47A;--gold-soft:rgba(201,162,75,.14);
+    --ivory:#F7F3EA;--ivory-2:#EFE8D8;--ink:#222;--ink-2:#5B5F6B;--line:#E4DCCB;
+    --green:#2E8B57;--red:#A23B3B;
+    --wood:#3E9B5F;--fire:#D9534F;--earth:#B8893A;--metal:#8E98A6;--water:#2B3E6B;
+    --serif:"MaruBuri","Noto Serif KR",serif;--logo:"Song Myung","MaruBuri",serif;--latin:"Cormorant Garamond","MaruBuri",serif;
+    --max:880px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);background:var(--ivory);line-height:1.65;word-break:keep-all;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;cursor:pointer}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+  .eyebrow{display:inline-block;font-family:var(--latin);font-size:15px;font-weight:700;letter-spacing:.16em;color:var(--accent);margin-bottom:6px}
+
+  /* 헤더 */
+  header{position:sticky;top:0;z-index:50;background:rgba(15,30,61,.94);backdrop-filter:blur(10px);border-bottom:1px solid rgba(201,162,75,.18)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:60px;max-width:1120px;margin:0 auto;padding:0 20px}
+  .logo{display:flex;align-items:center;gap:10px;color:#fff;font-family:var(--logo);font-size:23px;letter-spacing:.02em}
+  .logo-mark{width:32px;height:32px;flex:none;display:block;--dash:#0F1E3D;--hole:#0F1E3D}
+  .nav-back{color:rgba(255,255,255,.8);font-size:14px}
+  .nav-back:hover{color:var(--gold-2)}
+
+  /* 요약 히어로 */
+  .summary{position:relative;overflow:hidden;padding:48px 0 56px;background:
+     radial-gradient(640px 420px at 90% -10%,rgba(245,199,107,.55),transparent 62%),
+     linear-gradient(180deg,#FFFBF2 0%,#FFF3DD 60%,#FFE9C7 100%)}
+  .summary-grid{display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center}
+  .who small{font-size:14px;color:#4A5470}
+  .who h1{font-family:var(--serif);font-weight:700;font-size:clamp(26px,4.4vw,38px);line-height:1.3;color:var(--title);margin:8px 0 14px}
+  .who h1 em{font-style:normal;color:var(--accent)}
+  .birth-info{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:#4A5470;margin-bottom:16px}
+  .tags{display:flex;flex-wrap:wrap;gap:6px}
+  .tags span{font-size:13px;font-weight:600;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.75);border:1px solid rgba(201,138,27,.3);color:#8A6A22}
+  .ring{position:relative;width:180px;height:180px}
+  .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+  .ring .val{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .ring b{font-family:var(--latin);font-size:62px;line-height:1;color:var(--title)}
+  .ring span{font-size:13px;color:#4A5470}
+  .sample-flag{display:inline-block;margin-top:18px;font-size:12.5px;color:var(--red);background:rgba(162,59,59,.08);padding:4px 10px;border-radius:6px}
+
+  /* 공통 섹션 카드 */
+  main{padding:28px 0 64px}
+  .block{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px;margin-top:20px}
+  .block h2{font-family:var(--serif);font-weight:700;font-size:23px;color:var(--title);margin-bottom:6px;display:flex;align-items:center;gap:10px}
+  .block h2 .ico{font-size:22px}
+  .block .lead{color:var(--ink-2);font-size:15px;margin-bottom:18px}
+  .block p{font-size:15.5px}
+  .block p+p{margin-top:10px}
+  .hl{background:linear-gradient(transparent 60%,rgba(245,199,107,.45) 60%);font-weight:600}
+
+  /* 탭 내비 */
+  .tabs{position:sticky;top:60px;z-index:40;background:rgba(247,243,234,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .tabs .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+  .tabs .wrap::-webkit-scrollbar{display:none}
+  .tabs a{flex:none;padding:13px 14px;font-size:14px;font-weight:600;color:var(--ink-2);border-bottom:2px solid transparent}
+  .tabs a.on{color:var(--title);border-color:var(--accent)}
+
+  /* 사주 원국표 */
+  .pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .pillar{text-align:center}
+  .pillar .ph{font-family:var(--serif);font-size:20px;font-weight:700;color:var(--title);margin-bottom:10px;padding-bottom:8px;border-bottom:2px solid var(--line);letter-spacing:.02em}
+  .pillar .ph .hz{display:inline-block;margin-left:5px;font-size:.72em;font-weight:600;color:var(--ink-2);letter-spacing:.04em}
+  .pillar .ph small{display:block;font-family:Pretendard,sans-serif;font-size:12px;font-weight:600;color:var(--accent);margin-top:1px}
+  .char{border-radius:14px;padding:12px 4px 10px;color:#fff;margin-bottom:8px}
+  .char .ss{display:block;font-size:12px;opacity:.85}
+  .char .hj{display:block;font-family:var(--serif);font-size:34px;font-weight:700;line-height:1.2}
+  .char .kr{display:block;font-size:13px;opacity:.9}
+  .char.me{box-shadow:0 0 0 3px var(--ivory),0 0 0 5px var(--accent)}
+  .wood{background:var(--wood)}.fire{background:var(--fire)}.earth{background:var(--earth)}.metal{background:var(--metal)}.water{background:var(--water)}
+  .pillar-note{font-size:13px;color:var(--ink-2);margin-top:8px}
+
+  /* 오행 분포 */
+  .ohaeng{display:grid;gap:10px;margin-top:22px}
+  .oh-row{display:grid;grid-template-columns:48px 1fr 40px;gap:12px;align-items:center;font-size:14px}
+  .oh-row .bar{height:14px;background:var(--ivory-2);border-radius:7px;overflow:hidden}
+  .oh-row .bar i{display:block;height:100%;width:0;border-radius:7px;transition:width 1s ease}
+  .oh-row b{text-align:right;font-family:var(--latin);font-size:18px}
+
+  /* 등급 */
+  .grade{display:flex;gap:20px;align-items:center;background:linear-gradient(135deg,#FFF8EA,#FFEFD2);border-radius:16px;padding:20px;margin-bottom:18px}
+  .grade-badge{flex:none;width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#F7C948,#E9A21F);color:var(--navy);font-family:var(--latin);font-size:44px;font-weight:700;box-shadow:0 10px 20px -8px rgba(233,162,31,.6)}
+  .grade h3{font-family:var(--serif);font-size:21px;color:var(--title)}
+  .grade small{color:var(--ink-2);font-size:13.5px}
+  .meter{display:flex;gap:4px;margin-top:8px}
+  .meter i{flex:1;height:6px;border-radius:3px;background:var(--ivory-2)}
+  .meter i.on{background:var(--accent)}
+  .factors{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  .factor{display:flex;gap:10px;padding:12px 14px;border-radius:12px;background:var(--ivory);font-size:14px}
+  .factor b{flex:none;font-weight:700}
+  .plus b{color:var(--green)}.minus b{color:var(--red)}
+
+  /* 유형 */
+  .types{display:grid;grid-template-columns:1.3fr 1fr;gap:12px;margin-bottom:18px}
+  .type{border-radius:16px;padding:20px;border:1px solid var(--line)}
+  .type.main{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .type small{font-size:12.5px;opacity:.7}
+  .type h3{font-family:var(--serif);font-size:21px;margin:4px 0 6px}
+  .type.main h3{color:var(--gold-2)}
+  .type p{font-size:14px!important;opacity:.9}
+  .jobs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .jobs span{padding:7px 12px;border-radius:10px;background:var(--gold-soft);font-size:14px;font-weight:600;color:#7A5B1C}
+
+  /* 그래프 */
+  .chart{background:var(--ivory);border-radius:16px;padding:16px 10px 6px;margin:4px 0 18px}
+  .chart svg{width:100%;height:auto;display:block}
+  .timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .tl{border-radius:14px;padding:14px;background:var(--ivory);font-size:14px}
+  .tl b{display:block;font-family:var(--latin);font-size:20px;color:var(--title)}
+  .tl.peak{background:linear-gradient(135deg,#FFF3D6,#FFE4AE)}
+  .tl.peak b{color:var(--accent)}
+
+  /* 리스크 */
+  .risk{display:flex;gap:14px;padding:16px;border-radius:14px;border:1px solid rgba(162,59,59,.18);background:rgba(162,59,59,.04)}
+  .risk+.risk{margin-top:10px}
+  .risk .ri{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(162,59,59,.1);font-size:20px}
+  .risk h3{font-size:16px;color:var(--red);margin-bottom:2px}
+  .risk p{font-size:14.5px!important}
+  .risk .tip{display:block;margin-top:6px;font-size:13.5px;color:var(--green);font-weight:600}
+
+  /* 개운법 */
+  .lucky{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .lucky div{border-radius:14px;padding:16px 10px;text-align:center;background:var(--ivory)}
+  .lucky small{display:block;font-size:12.5px;color:var(--ink-2);margin-bottom:4px}
+  .lucky b{font-size:16px;color:var(--title)}
+  .swatch{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:4px;background:#F2A33A}
+  .habits{margin-top:14px;list-style:none}
+  .habits li{padding:10px 0;border-bottom:1px dashed var(--line);font-size:15px;display:flex;gap:8px}
+  .habits li::before{content:"✦";color:var(--accent)}
+
+  /* 잠금 프리미엄 */
+  .locked{position:relative;overflow:hidden}
+  .locked .blur{filter:blur(5px);opacity:.6;pointer-events:none;user-select:none}
+  .months{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;align-items:end;height:140px;margin-top:10px}
+  .months i{display:block;border-radius:6px 6px 0 0;background:linear-gradient(180deg,var(--gold-2),var(--gold))}
+  .lock-cover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:linear-gradient(to bottom,rgba(255,255,255,.2),rgba(255,255,255,.92) 45%)}
+  .lock-cover h3{font-family:var(--serif);font-size:21px;color:var(--title);margin:6px 0}
+  .lock-cover p{color:var(--ink-2);font-size:14.5px;margin-bottom:16px}
+  .btn-main{display:inline-flex;align-items:center;justify-content:center;height:54px;padding:0 30px;border:0;border-radius:14px;font-size:16.5px;font-weight:700;color:var(--navy);background:linear-gradient(135deg,#F7C948,#E9A21F);box-shadow:0 10px 24px -8px rgba(233,162,31,.6);transition:transform .15s}
+  .btn-main:hover{transform:translateY(-2px)}
+  .price-tag{font-family:var(--latin);font-weight:700;font-size:19px;margin-left:8px}
+  .price-tag s{font-size:15px;opacity:.55;margin-right:4px}
+
+  /* 공유 */
+  .share{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:4px}
+  .share button{height:52px;border-radius:14px;border:1px solid var(--line);background:#fff;font-weight:600;font-size:14.5px;color:var(--title)}
+  .share .kakao{background:#FEE500;border-color:#FEE500;color:#191919}
+  .toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);opacity:0;background:var(--navy);color:#fff;padding:12px 20px;border-radius:999px;font-size:14px;transition:.3s;pointer-events:none;z-index:99}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .again{display:block;text-align:center;margin-top:20px;font-size:14.5px;color:var(--ink-2);text-decoration:underline}
+
+  .disclaimer{margin-top:24px;font-size:12.5px;color:#8A8F99;text-align:center}
+  footer{background:#0A1530;color:rgba(255,255,255,.5);font-size:12.5px;text-align:center;padding:28px 20px 100px}
+
+  /* 하단 고정 구매 바 */
+  .buy-bar{position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(15,30,61,.96);backdrop-filter:blur(8px);padding:12px 20px calc(12px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .3s}
+  .buy-bar.show{transform:none}
+  .buy-bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px}
+  .buy-bar p{color:#fff;font-size:14px;line-height:1.4}
+  .buy-bar p b{color:var(--gold-2)}
+  .buy-bar .btn-main{height:46px;padding:0 20px;font-size:15px;flex:none}
+
+  @media (max-width:640px){
+    .summary-grid{grid-template-columns:1fr;text-align:center}
+    .ring{margin:0 auto;width:160px;height:160px;order:-1}
+    .birth-info,.tags{justify-content:center}
+    .block{padding:22px 18px;border-radius:18px}
+    .char .hj{font-size:28px}
+    .pillar .ph{font-size:17px}
+    .types,.factors{grid-template-columns:1fr}
+    .timeline{grid-template-columns:1fr}
+    .lucky{grid-template-columns:repeat(2,1fr)}
+    .grade{flex-direction:column;text-align:center}
+    .buy-bar p{font-size:13px}
+  }
+  .reveal{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+  /* ===== 실제 계산 결과용 추가 스타일 ===== */
+  .char.none{background:#E6E2D8;color:#9A9EA8}
+  .notes-box{margin-top:20px;padding:16px 20px;border-radius:16px;background:#FFF8EA;border:1px solid rgba(201,138,27,.35);font-size:14px;color:#5B4A22}
+  .notes-box ul{margin:6px 0 0 18px}
+  .notes-box li{padding:2px 0}
+  .strength{margin-top:22px;padding:16px 18px;border-radius:14px;background:var(--ivory)}
+  .st-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:14px;margin-bottom:10px}
+  .st-head b{color:var(--title)}.st-head span{color:var(--ink-2)}
+  .st-bar{position:relative;height:10px;border-radius:5px;background:linear-gradient(90deg,#B9C4DA,#E8DFCC 45%,#F2C36A)}
+  .st-bar i{position:absolute;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--navy);border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+  .st-scale{display:flex;justify-content:space-between;font-size:11.5px;color:var(--ink-2);margin-top:6px}
+  .basis{margin-top:14px;font-size:13.5px;color:var(--ink-2)}
+  .basis summary{cursor:pointer;font-weight:600;color:var(--accent);padding:6px 0}
+  .basis-t{width:100%;border-collapse:collapse;margin-top:6px}
+  .basis-t th,.basis-t td{padding:8px 6px;border-bottom:1px dashed var(--line);text-align:left;vertical-align:top}
+  .basis-t th{width:88px;color:var(--title);white-space:nowrap}
+  .types.single{grid-template-columns:1fr}
+  .daeun-strip{display:grid;grid-template-columns:repeat(9,1fr);gap:6px;margin:-6px 0 18px}
+  .du{text-align:center;border-radius:10px;padding:8px 2px;background:var(--ivory);font-size:12px;color:var(--ink-2)}
+  .du b{display:block;font-family:var(--serif);font-size:17px;color:var(--title);line-height:1.3}
+  .du span{font-size:11px}
+  .du.now{outline:2px solid var(--accent);background:#FFF6E2}
+  .du.pk{background:linear-gradient(135deg,#FFF3D6,#FFE4AE)}
+  .tl small{display:block;margin-top:4px;font-size:12px;color:var(--ink-2)}
+  .year-box{margin-top:18px}
+  .events{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .events span{font-size:13.5px;padding:8px 12px;border-radius:10px;background:var(--gold-soft);color:#5E4716}
+  .sub-h{font-size:15px;color:var(--title);margin:22px 0 10px}
+  .next10{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;align-items:end;height:120px;padding:0 2px}
+  .ny{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+  .ny i{display:block;width:100%;border-radius:6px 6px 0 0;background:linear-gradient(180deg,var(--gold-2),var(--gold));opacity:.55}
+  .ny.cur i{opacity:1}
+  .ny small{font-family:var(--latin);font-size:13px;font-weight:700;color:var(--ink-2);margin-top:4px}
+  .ny.cur small{color:var(--accent)}
+  .ny em{position:absolute;top:-4px;font-style:normal;font-size:13px}
+  .risk.safe{border-color:rgba(46,139,87,.25);background:rgba(46,139,87,.05)}
+  .risk.safe h3{color:var(--green)}.risk.safe .ri{background:rgba(46,139,87,.12)}
+  .err{margin-top:28px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:40px 24px;text-align:center}
+  .err h2{font-family:var(--serif);color:var(--title);margin-bottom:8px}
+  .err p{color:var(--ink-2);margin-bottom:20px}
+  @media (max-width:640px){
+    .daeun-strip{grid-template-columns:repeat(9,58px);overflow-x:auto;padding-bottom:4px}
+    .next10{height:100px}
+  }
+</style>
+</head>
+<body>
+<!-- 로고 심볼 B안: 돈길 (길 끝의 엽전) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="logoGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7DC8E"/><stop offset=".5" stop-color="#E2B04A"/><stop offset="1" stop-color="#A97C25"/></linearGradient>
+    <linearGradient id="logoGoldLine" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#C98A1B"/><stop offset="1" stop-color="#F5C76B"/></linearGradient>
+  </defs>
+  <symbol id="logoB" viewBox="0 0 100 100">
+    <path d="M16,92 C16,66 50,70 50,52 C50,38 64,34 70,30" fill="none" stroke="url(#logoGoldLine)" stroke-width="15" stroke-linecap="round"/>
+    <path d="M16,92 C16,66 50,70 50,52 C50,38 64,34 70,30" fill="none" style="stroke:var(--dash,#0F1E3D)" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="4 6"/>
+    <circle cx="76" cy="24" r="18" fill="url(#logoGold)"/>
+    <circle cx="76" cy="24" r="13.5" fill="none" stroke="#8E6A1F" stroke-width="1.6" opacity=".5"/>
+    <rect x="70" y="18" width="12" height="12" rx="1" style="fill:var(--hole,#0F1E3D)"/>
+  </symbol>
+</svg>
+
+
+<header>
+  <div class="nav">
+    <a href="돈길찾기_메인페이지_시안.html" class="logo"><svg class="logo-mark" aria-hidden="true"><use href="#logoB"/></svg>돈길찾기</a>
+    <a href="돈길찾기_메인페이지_시안.html#start" class="nav-back">다시 보기 ↺</a>
+  </div>
+</header>
+
+<!-- 요약 -->
+<section class="summary">
+  <div class="wrap summary-grid">
+    <div class="who">
+      <span class="eyebrow">MY MONEY REPORT</span><br>
+      <small><b id="uName"></b>님의 돈길 리포트</small>
+      <h1 id="summaryText">돈길을 찾는 중입니다…</h1>
+      <div class="birth-info" id="birthInfo"></div>
+      <div class="tags" id="tags"></div>
+      <span class="sample-flag" id="sampleFlag" hidden>※ 입력 정보가 없어 예시(1990/01/01 오시 · 남성)로 계산한 결과입니다</span>
+    </div>
+    <div class="ring" id="ring" aria-label="재물운 점수">
+      <svg viewBox="0 0 120 120">
+        <defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7C948"/><stop offset="1" stop-color="#C98A1B"/></linearGradient></defs>
+        <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(201,138,27,.15)" stroke-width="10"/>
+        <circle id="ringBar" cx="60" cy="60" r="52" fill="none" stroke="url(#rg)" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7" style="transition:stroke-dashoffset 1.4s ease"/>
+      </svg>
+      <div class="val"><b id="scoreNum">0</b><span>재물운 점수</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 탭 -->
+<nav class="tabs" id="tabsNav">
+  <div class="wrap">
+    <a href="#s-saju" class="on">내 사주</a>
+    <a href="#s-grade">재물 그릇</a>
+    <a href="#s-type">돈 버는 방식</a>
+    <a href="#s-time">돈이 오는 시기</a>
+    <a href="#s-risk">돈 새는 구멍</a>
+    <a href="#s-lucky">개운법</a>
+  </div>
+</nav>
+
+<main>
+  <div class="wrap" id="report">
+
+    <div class="notes-box" id="notesBox" hidden></div>
+
+    <!-- 사주 원국 -->
+    <section class="block reveal" id="s-saju">
+      <h2><span class="ico">🀄</span>나의 사주 원국</h2>
+      <p class="lead">태어난 해·달·날·시를 여덟 글자로 나타낸 나의 기본 설계도입니다.</p>
+      <div class="pillars" id="pillars"></div>
+      <p class="pillar-note" id="pillarNote"></p>
+      <div class="ohaeng" id="ohaeng"></div>
+      <div class="strength" id="strength"></div>
+      <details class="basis">
+        <summary>분석 근거 자세히 보기</summary>
+        <div id="basis"></div>
+      </details>
+    </section>
+
+    <!-- 재물 그릇 -->
+    <section class="block reveal" id="s-grade">
+      <h2><span class="ico">💰</span>재물 그릇</h2>
+      <div class="grade">
+        <div class="grade-badge" id="gradeBadge"></div>
+        <div>
+          <small>타고난 재물 그릇</small>
+          <h3 id="gradeName"></h3>
+          <div class="meter" id="gradeMeter"></div>
+        </div>
+      </div>
+      <div id="gradeText"></div>
+      <div class="factors" id="factors"></div>
+    </section>
+
+    <!-- 돈 버는 방식 -->
+    <section class="block reveal" id="s-type">
+      <h2><span class="ico">🧭</span>돈 버는 방식</h2>
+      <div class="types" id="types"></div>
+      <p id="jobsLead"></p>
+      <div class="jobs" id="jobs"></div>
+    </section>
+
+    <!-- 돈이 오는 시기 -->
+    <section class="block reveal" id="s-time">
+      <h2><span class="ico">📈</span>돈이 오는 시기</h2>
+      <p class="lead">10년 단위 대운의 재물 흐름입니다. 점이 높을수록 돈길이 넓게 열리는 시기예요.</p>
+      <div class="chart" id="chart"></div>
+      <div class="daeun-strip" id="daeunStrip"></div>
+      <div class="timeline" id="timeline"></div>
+      <div class="year-box" id="yearBox"></div>
+      <h4 class="sub-h">앞으로 10년의 재물 흐름</h4>
+      <div class="next10" id="next10"></div>
+    </section>
+
+    <!-- 돈 새는 구멍 -->
+    <section class="block reveal" id="s-risk">
+      <h2><span class="ico">⚠️</span>돈 새는 구멍</h2>
+      <p class="lead">미리 알면 막을 수 있어요.</p>
+      <div id="risks"></div>
+    </section>
+
+    <!-- 개운법 -->
+    <section class="block reveal" id="s-lucky">
+      <h2><span class="ico">🍀</span>재물 개운법</h2>
+      <p class="lead" id="luckyLead"></p>
+      <div class="lucky" id="lucky"></div>
+      <ul class="habits" id="habits"></ul>
+    </section>
+
+    <!-- 프리미엄 잠금 -->
+    <section class="block locked reveal" id="s-premium">
+      <div class="blur">
+        <h2><span class="ico">📅</span><span class="tYear"></span>년 월별 금전운</h2>
+        <p class="lead">달마다 돈이 들어오고 나가는 흐름</p>
+        <div class="months"><i style="height:40%"></i><i style="height:55%"></i><i style="height:72%"></i><i style="height:60%"></i><i style="height:48%"></i><i style="height:85%"></i><i style="height:92%"></i><i style="height:70%"></i><i style="height:45%"></i><i style="height:58%"></i><i style="height:66%"></i><i style="height:80%"></i></div>
+        <p style="margin-top:14px">투자하기 좋은 달 · 지출 주의 달 · 계약 타이밍 · 손재 주의 시기와 대처법</p>
+      </div>
+      <div class="lock-cover">
+        <span style="font-size:28px">🔒</span>
+        <h3><span class="tYear"></span>년, 돈이 들어오는 달은?</h3>
+        <p>월별 재물 흐름과 투자·지출 타이밍을 정밀 분석해 드려요.</p>
+        <button class="btn-main" type="button" id="buyBtn">올해 금전운 정밀 분석 <span class="price-tag">14,900원</span></button>
+      </div>
+    </section>
+
+    <!-- 공유 -->
+    <section class="block reveal">
+      <h2><span class="ico">🔗</span>결과 공유하기</h2>
+      <p class="lead">가족, 친구의 돈길도 함께 찾아보세요.</p>
+      <div class="share">
+        <button class="kakao" type="button" data-msg="카카오톡 공유는 개발 단계에서 연결됩니다">💬 카카오톡</button>
+        <button type="button" id="copyBtn">🔗 링크 복사</button>
+        <button type="button" data-msg="이미지 저장은 개발 단계에서 연결됩니다">🖼️ 이미지 저장</button>
+      </div>
+      <a href="돈길찾기_메인페이지_시안.html#start" class="again">다른 사람 사주 보기</a>
+    </section>
+
+    <p class="disclaimer">본 결과는 명리학에 기반한 참고 정보이며, 투자·재무 판단의 근거가 될 수 없습니다.<br>분석 규칙은 전문가 검토 전 초안(v0.1) 기준입니다.</p>
+  </div>
+</main>
+
+<footer>© 2026 돈길찾기 · 이용약관 · 개인정보처리방침 · 환불 정책</footer>
+
+<div class="buy-bar" id="buyBar">
+  <div class="wrap">
+    <p>돈이 들어오는 달이 궁금하다면<br><b><span class="tYear"></span> 금전운 정밀 분석</b></p>
+    <a href="돈길찾기_프리미엄상세_시안.html?p=year" class="btn-main" id="barLink">14,900원 보기</a>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/lib/lunar.js"></script>
+<script src="js/lib/korean-lunar-calendar.min.js"></script>
+<script src="js/saju-engine.js"></script>
+<script>
+(function () {
+  const S = window.DonGilSaju;
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  // 받침에 따라 조사 선택 (예: 목+이, 화+가)
+  const josa = (w, a, b) => { const c = w.charCodeAt(w.length - 1); return (c >= 0xAC00 && c <= 0xD7A3 && (c - 0xAC00) % 28) ? a : b; };
+
+  // ---------- 입력값 ----------
+  const q = new URLSearchParams(location.search);
+  const isSample = !q.get('birth');
+  const name = (q.get('name') || '홍길동').slice(0, 20);
+  const birth = q.get('birth') || '1990/01/01';
+  const cal = ['solar', 'lunar', 'leap'].includes(q.get('cal')) ? q.get('cal') : 'solar';
+  const gender = q.get('g') === 'F' ? 'F' : 'M';
+  const hour = isSample ? 'o' : (q.get('time') || '');
+  $('uName').textContent = name;
+  $('sampleFlag').hidden = !isSample;
+
+  let r;
+  try {
+    const m = birth.match(/^(\d{4})\/(\d{1,2})\/(\d{1,2})$/);
+    if (!m) throw new S.SajuError('생년월일 형식이 올바르지 않습니다.');
+    r = S.calculate({ year: +m[1], month: +m[2], day: +m[3], calendar: cal, hour, gender, name });
+  } catch (e) {
+    $('summaryText').textContent = '계산할 수 없는 정보예요';
+    $('ring').hidden = true; $('tabsNav').hidden = true;
+    $('report').innerHTML = `<div class="err"><h2>😢 사주를 계산하지 못했어요</h2><p>${esc(e.message || '알 수 없는 오류가 발생했습니다.')}</p><a class="btn-main" href="돈길찾기_메인페이지_시안.html#start">다시 입력하기</a></div>`;
+    console.error(e);
+    return;
+  }
+  const A = r.analysis, P = r.pillars;
+
+  // ---------- 요약 ----------
+  document.title = `${name}님의 돈길 리포트 | 돈길찾기`;
+  $('summaryText').innerHTML = `<em>${esc(A.summary.replace(' 사주입니다', ''))}</em><br>사주입니다`;
+  const calLabel = { solar: '양력', lunar: '음력', leap: '음력 윤달' }[cal];
+  const sd = r.solarDate;
+  const info = [`📅 ${birth} (${calLabel})`];
+  if (cal !== 'solar') info.push(`양력 ${sd.year}/${String(sd.month).padStart(2, '0')}/${String(sd.day).padStart(2, '0')}`);
+  info.push(`🕐 ${r.input.hourLabel.replace(/\s*\(.*\)/, '')}`, `👤 ${gender === 'F' ? '여성' : '남성'}`, `${r.zodiac}띠`);
+  info.forEach(t => { const s = document.createElement('span'); s.textContent = t; $('birthInfo').appendChild(s); });
+  $('tags').innerHTML = A.tags.map(t => `<span>${esc(t)}</span>`).join('');
+  $('ring').setAttribute('aria-label', `재물운 점수 ${A.score.display}점`);
+
+  // 참고사항 (보정·경고)
+  const notes = [...r.corrections, ...r.warnings];
+  if (A.special) notes.push(`사주 구조가 일반적이지 않은 '${A.special}'으로 보입니다. 현재는 일반 규칙으로 해석했으며, 정밀 해석은 전문가 확인이 필요합니다.`);
+  if (notes.length) { $('notesBox').hidden = false; $('notesBox').innerHTML = `<b>ℹ️ 계산 참고사항</b><ul>${notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul>`; }
+
+  // ---------- 사주 원국 ----------
+  const cols = [['hour', '시주', '時柱', '자녀 · 말년'], ['day', '일주', '日柱', '나 · 중년'], ['month', '월주', '月柱', '부모 · 청년'], ['year', '연주', '年柱', '조상 · 유년']];
+  const ds = P.day.s;
+  $('pillars').innerHTML = cols.map(([k, t, hz, sub]) => {
+    const p = P[k];
+    const head = `<div class="ph">${t}<span class="hz">${hz}</span><small>${sub}</small></div>`;
+    if (!p) return `<div class="pillar">${head}<div class="char none"><span class="ss">&nbsp;</span><span class="hj">?</span><span class="kr">시간 모름</span></div><div class="char none"><span class="ss">&nbsp;</span><span class="hj">?</span><span class="kr">시간 모름</span></div></div>`;
+    const se = S.stemEl(p.s), be = S.BRANCH_EL[p.b];
+    const sg = k === 'day' ? '일간' : S.godOf(ds, p.s).name, bg = S.branchGod(ds, p.b).name;
+    return `<div class="pillar">${head}
+      <div class="char ${S.EL_KEY[se]}${k === 'day' ? ' me' : ''}"><span class="ss">${sg}</span><span class="hj">${S.STEMS_HJ[p.s]}</span><span class="kr">${S.STEMS[p.s]} · ${S.EL[se]}</span></div>
+      <div class="char ${S.EL_KEY[be]}"><span class="ss">${bg}</span><span class="hj">${S.BRANCHES_HJ[p.b]}</span><span class="kr">${S.BRANCHES[p.b]} · ${S.EL[be]}</span></div></div>`;
+  }).join('');
+  const dm = A.dayMaster, dmWord = dm.stem + dm.el;
+  $('pillarNote').innerHTML = `테두리가 있는 <b>${dmWord}(${dm.hanja}${dm.elHanja})</b>${josa(dmWord, '이', '가')} 나 자신(일간)입니다. ${dm.desc} 기운이에요.`;
+
+  const chars = r.hourKnown ? 8 : 6;
+  $('ohaeng').innerHTML = S.EL.map((e, i) => `<div class="oh-row"><span>${e}(${S.EL_HJ[i]})</span><div class="bar"><i style="background:var(--${S.EL_KEY[i]})" data-w="${A.elCount[i] / chars * 100}"></i></div><b>${A.elCount[i]}</b></div>`).join('');
+
+  const st = A.strength, pos = Math.max(2, Math.min(98, (st.index - 15) / 70 * 100));
+  $('strength').innerHTML = `<div class="st-head"><b>일간의 힘</b><span>${st.label} · ${st.desc}</span></div>
+    <div class="st-bar"><i style="left:${pos}%"></i></div>
+    <div class="st-scale"><span>극신약</span><span>신약</span><span>중화</span><span>신강</span><span>극신강</span></div>`;
+
+  const R = A.ratio, L = S.GROUP_LABEL;
+  $('basis').innerHTML = `<table class="basis-t">
+    <tr><th>십신 세력</th><td>${Object.keys(R).map(g => `${L[g]} ${R[g]}%`).join(' · ')}</td></tr>
+    <tr><th>강약 지수</th><td>${st.index} (${st.label})${st.notes.length ? ' · ' + st.notes.join(', ') : ''}</td></tr>
+    <tr><th>용신</th><td>${A.yongsin.name}(${A.yongsin.hanja}) · ${A.yongsin.method} 기준 / 기신 ${A.yongsin.gisin}</td></tr>
+    <tr><th>대운</th><td>${r.daeunInfo.forward ? '순행' : '역행'} · 대운수 ${r.daeunInfo.startAge} (${r.daeunInfo.jieName}까지 ${r.daeunInfo.jieDays}일)</td></tr>
+    <tr><th>점수 구성</th><td>그릇 ${A.score.parts.grade}/40 · 대운 ${A.score.parts.daeun}/25 · 올해 ${A.score.parts.year}/15 · 안정성 ${A.score.parts.stable}/15 · 용신 ${A.score.parts.yongsin}/5 → ${A.score.raw}점 (표시 ${A.score.display}점)</td></tr>
+  </table>`;
+
+  // ---------- 재물 그릇 ----------
+  const G = A.grade, level = { S: 5, A: 4, B: 3, C: 2, D: 1 }[G.code];
+  $('gradeBadge').textContent = G.code;
+  $('gradeName').textContent = G.name;
+  $('gradeMeter').innerHTML = [1, 2, 3, 4, 5].map(i => `<i class="${i <= level ? 'on' : ''}"></i>`).join('');
+  const plus = G.factors.filter(f => f.sign > 0), minus = G.factors.filter(f => f.sign < 0);
+  let gt = `<p><b>${esc(name)}</b>님의 재물 그릇은 <span class="hl">'${G.name}'</span>입니다. ${G.text}</p>`;
+  gt += `<p>일간 ${dmWord}${josa(dmWord, '은', '는')} ${st.desc.replace(' 사주', '')}이고, 재물을 뜻하는 <b>재성</b>은 사주 전체 기운의 <b>${R.jae}%</b>를 차지합니다.</p>`;
+  $('gradeText').innerHTML = gt;
+  $('factors').innerHTML = plus.concat(minus).map(f => `<div class="factor ${f.sign > 0 ? 'plus' : 'minus'}"><b>${f.sign > 0 ? '＋' : '－'} ${f.name}</b>${f.desc}</div>`).join('') || '<div class="factor"><b>·</b>특별히 더하거나 뺄 요소가 없는 무난한 구조입니다</div>';
+
+  // ---------- 돈 버는 방식 ----------
+  const T = A.types;
+  $('types').classList.toggle('single', !T.sub);
+  $('types').innerHTML = `<div class="type main"><small>주 유형</small><h3>${T.main.icon} ${T.main.name}</h3><p>${T.main.desc}</p></div>` +
+    (T.sub ? `<div class="type"><small>보조 유형</small><h3>${T.sub.icon} ${T.sub.name}</h3><p>${T.sub.desc}</p></div>` : '');
+  const ys = A.yongsin, ysWord = `${ys.name}(${ys.hanja})`;
+  $('jobsLead').innerHTML = `<b>추천 분야</b> · 나를 돕는 기운(용신)이 <b>${ysWord}</b>${josa(ys.name, '이라', '라')} 아래 분야와 잘 맞습니다.`;
+  $('jobs').innerHTML = A.lucky.jobs.map(j => `<span>${j}</span>`).join('');
+
+  // ---------- 돈이 오는 시기 ----------
+  const dun = r.daeun, n = dun.length, x0 = 40, x1 = 600;
+  const X = i => x0 + (x1 - x0) * i / (n - 1), Y = v => 210 - v * 1.7;
+  const pts = dun.map((d, i) => [X(i), Y(d.value)]);
+  let path = `M${pts[0][0]},${pts[0][1]}`;
+  for (let i = 0; i < n - 1; i++) { // Catmull-Rom → 베지어 곡선
+    const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+    path += ` C${(p1[0] + (p2[0] - p0[0]) / 6).toFixed(1)},${(p1[1] + (p2[1] - p0[1]) / 6).toFixed(1)} ${(p2[0] - (p3[0] - p1[0]) / 6).toFixed(1)},${(p2[1] - (p3[1] - p1[1]) / 6).toFixed(1)} ${p2[0]},${p2[1]}`;
+  }
+  const pk = A.peakIdx, cur = A.currentDaeun ? dun.indexOf(A.currentDaeun) : -1, bw = (x1 - x0) / (n - 1);
+  const pkX = X(pk), pkY = Y(dun[pk].value);
+  const lblX = Math.max(x0 + 58, Math.min(x1 - 58, pkX));
+  $('chart').innerHTML = `<svg viewBox="0 0 620 250" role="img" aria-label="대운별 재물운 흐름. 최고 시기 ${dun[pk].age}~${dun[pk].ageEnd}세">
+    <defs><linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9A21F" stop-opacity=".35"/><stop offset="1" stop-color="#E9A21F" stop-opacity="0"/></linearGradient></defs>
+    <g stroke="#E8DFCC" stroke-width="1"><line x1="40" y1="50" x2="600" y2="50"/><line x1="40" y1="110" x2="600" y2="110"/><line x1="40" y1="170" x2="600" y2="170"/><line x1="40" y1="210" x2="600" y2="210"/></g>
+    <rect x="${pkX - bw / 2}" y="34" width="${bw}" height="176" fill="rgba(245,199,107,.2)" rx="8"/>
+    <path d="${path} L${x1},210 L${x0},210 Z" fill="url(#area)"/>
+    <path d="${path}" fill="none" stroke="#C98A1B" stroke-width="3.5" stroke-linecap="round"/>
+    <g fill="#fff" stroke="#C98A1B" stroke-width="2.5">${pts.map((p, i) => i === pk ? '' : `<circle cx="${p[0]}" cy="${p[1]}" r="${i === cur ? 6.5 : 5}" ${i === cur ? 'fill="#C98A1B"' : ''}/>`).join('')}</g>
+    <circle cx="${pkX}" cy="${pkY}" r="8" fill="#0F1E3D" stroke="#F7C948" stroke-width="3"/>
+    <rect x="${lblX - 58}" y="6" width="116" height="22" rx="11" fill="#0F1E3D"/>
+    <text x="${lblX}" y="21" text-anchor="middle" font-size="12" font-weight="700" fill="#E2C47A">최고 재물운 ${dun[pk].age}~${dun[pk].ageEnd}세</text>
+    <g font-size="12" fill="#5B5F6B" text-anchor="middle">${dun.map((d, i) => `<text x="${X(i)}" y="232"${i === cur ? ' font-weight="700" fill="#C98A1B"' : ''}>${d.age}세</text>`).join('')}</g>
+    ${cur >= 0 ? `<text x="${X(cur)}" y="246" text-anchor="middle" font-size="10.5" font-weight="700" fill="#C98A1B">지금</text>` : ''}
+  </svg>`;
+  $('daeunStrip').innerHTML = dun.map((d, i) => `<div class="du${i === cur ? ' now' : ''}${i === pk ? ' pk' : ''}"><small>${d.age}세</small><b>${S.STEMS_HJ[d.s]}${S.BRANCHES_HJ[d.b]}</b><span>${S.STEMS[d.s]}${S.BRANCHES[d.b]}</span></div>`).join('');
+
+  const phase = s => s >= 15 ? '재물 상승기 · 기회를 잡고 키우는 시기' : s >= 5 ? '안정 성장기 · 꾸준히 쌓아 가는 시기' : s >= -5 ? '기반 다지는 시기 · 실력과 신용을 쌓는 시기' : '지키는 시기 · 지출과 투자를 신중하게';
+  const tl = [pk - 1, pk, pk + 1].filter(i => i >= 0 && i < n);
+  $('timeline').innerHTML = tl.map(i => `<div class="tl${i === pk ? ' peak' : ''}"><b>${dun[i].age}~${dun[i].ageEnd}세</b>${i === pk ? '🌟 최고 재물운 · 확장과 큰 결정에 유리한 시기' : phase(dun[i].score)}<small>${dun[i].yearStart}~${dun[i].yearEnd}년</small></div>`).join('');
+
+  const ty = A.target;
+  document.querySelectorAll('.tYear').forEach(e => e.textContent = ty.year);
+  const yband = s => s >= 12 ? '돈길이 넓게 열리는 해' : s >= 3 ? '재물 흐름이 무난하게 이어지는 해' : s >= -5 ? '기반을 다지며 재물을 지키는 해' : '지출과 투자를 신중하게 해야 하는 해';
+  const curTxt = A.currentDaeun ? `지금(${A.age}세)은 <b>${A.currentDaeun.age}~${A.currentDaeun.ageEnd}세 대운(${S.STEMS[A.currentDaeun.s]}${S.BRANCHES[A.currentDaeun.b]})</b>을 지나고 있습니다. ` : `첫 대운은 <b>${dun[0].age}세</b>부터 시작합니다. `;
+  $('yearBox').innerHTML = `<p>${curTxt}<b>${ty.year}년(${ty.ganzhi}년)</b>은 <span class="hl">${yband(ty.score)}</span>입니다.</p>` +
+    (ty.events.length ? `<div class="events">${ty.events.map(e => `<span>${e.icon} <b>${e.name}</b> ${e.desc}</span>`).join('')}</div>` : '');
+  $('next10').innerHTML = A.next10.map(y => `<div class="ny${y.year === ty.year ? ' cur' : ''}" title="${y.year}년 ${y.ganzhi} · ${y.events.map(e => e.name).join(', ')}"><i style="height:${y.value}%"></i><small>${String(y.year).slice(2)}</small>${y.events.some(e => e.code === 'PEAK') ? '<em>💰</em>' : ''}</div>`).join('');
+
+  // ---------- 돈 새는 구멍 ----------
+  $('risks').innerHTML = A.risks.length ? A.risks.map(k => `<div class="risk"><div class="ri">${k.icon}</div><div><h3>${k.name}</h3><p>${k.desc}</p><span class="tip">→ ${k.tip}</span></div></div>`).join('')
+    : `<div class="risk safe"><div class="ri">🛡️</div><div><h3>큰 구멍이 없는 편이에요</h3><p>사주 구조상 재물이 크게 새는 패턴은 뚜렷하지 않습니다.</p><span class="tip">→ 지금의 지출 습관을 유지하면서 좋은 시기에 기회를 잡으세요.</span></div></div>`;
+
+  // ---------- 개운법 ----------
+  const LK = A.lucky;
+  $('luckyLead').innerHTML = `나를 돕는 기운 <b>${ysWord}</b>${josa(ys.name, '을', '를')} 가까이하면 돈길이 더 넓어져요.`;
+  $('lucky').innerHTML = `<div><small>행운의 색</small><b><span class="swatch" style="background:${LK.swatch};${ys.el === 3 ? 'border:1px solid #C9CED6' : ''}"></span>${LK.color}</b></div>
+    <div><small>행운의 숫자</small><b>${LK.number}</b></div><div><small>행운의 방향</small><b>${LK.dir}</b></div><div><small>행운의 물건</small><b>${LK.item}</b></div>`;
+  $('habits').innerHTML = LK.habits.map(h => `<li>${h}</li>`).join('');
+
+  // ---------- 점수 링 ----------
+  const SCORE = A.score.display, C = 326.7;
+  setTimeout(() => {
+    $('ringBar').style.strokeDashoffset = C * (1 - SCORE / 100);
+    const el = $('scoreNum'); let k = 0;
+    const t = setInterval(() => { k += 2; el.textContent = Math.min(k, SCORE); if (k >= SCORE) clearInterval(t); }, 28);
+  }, 300);
+
+  // ---------- 화면 동작 ----------
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in');
+    e.target.querySelectorAll('.bar i').forEach(i => i.style.width = i.dataset.w + '%');
+    io.unobserve(e.target);
+  }), { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  const tabs = [...document.querySelectorAll('.tabs a')];
+  const secs = tabs.map(a => document.querySelector(a.getAttribute('href')));
+  addEventListener('scroll', () => {
+    let idx = 0;
+    secs.forEach((s, i) => { if (s.getBoundingClientRect().top < 160) idx = i; });
+    tabs.forEach((a, i) => a.classList.toggle('on', i === idx));
+  }, { passive: true });
+
+  const bar = $('buyBar');
+  let pastTop = false, premVisible = false;
+  const upd = () => bar.classList.toggle('show', pastTop && !premVisible);
+  new IntersectionObserver(([e]) => { pastTop = !e.isIntersecting; upd(); }).observe(document.querySelector('.summary'));
+  new IntersectionObserver(([e]) => { premVisible = e.isIntersecting; upd(); }).observe($('s-premium'));
+
+  const toast = $('toast'); let tt;
+  function showToast(m) { toast.textContent = m; toast.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('show'), 2200); }
+  document.querySelectorAll('[data-msg]').forEach(b => b.addEventListener('click', () => showToast(b.dataset.msg)));
+  const detailUrl = '돈길찾기_프리미엄상세_시안.html?' + new URLSearchParams({ p: 'year', name, birth }).toString();
+  $('buyBtn').addEventListener('click', () => location.href = detailUrl);
+  $('barLink').href = detailUrl;
+  $('copyBtn').addEventListener('click', () => {
+    (navigator.clipboard ? navigator.clipboard.writeText(location.href) : Promise.reject())
+      .then(() => showToast('링크가 복사되었어요'), () => showToast('링크 복사를 지원하지 않는 환경이에요'));
+  });
+})();
+</script>
+</body>
+</html>

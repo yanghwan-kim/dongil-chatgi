@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>돈길찾기 로고 시안</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Song+Myung&family=Cormorant+Garamond:wght@500;600;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  @font-face{font-family:"MaruBuri";font-weight:700 900;font-display:swap;src:url(https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-Bold.woff2) format("woff2")}
+  :root{
+    --navy:#0F1E3D;--title:#1B2B52;--accent:#C98A1B;--gold:#C9A24B;--gold-2:#E2C47A;
+    --ivory:#F7F3EA;--cream:#FFF6E6;--line:#E4DCCB;--ink:#222;--ink-2:#5B5F6B;--seal:#A8432F;
+    --serif:"MaruBuri","Noto Serif KR",serif;--logo:"Song Myung",serif;--latin:"Cormorant Garamond",serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Pretendard,-apple-system,"Malgun Gothic",sans-serif;background:var(--ivory);color:var(--ink);line-height:1.6;word-break:keep-all}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+  .top{padding:56px 0 30px;background:linear-gradient(180deg,#FFFBF2,#FFF0D6)}
+  .eyebrow{font-family:var(--latin);font-weight:700;letter-spacing:.16em;color:var(--accent);font-size:15px}
+  h1{font-family:var(--serif);font-size:clamp(28px,4.4vw,40px);color:var(--title);margin:6px 0 8px}
+  .top p{color:var(--ink-2)}
+
+  .concept{background:#fff;border:1px solid var(--line);border-radius:24px;margin:28px 0;overflow:hidden}
+  .c-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:22px 28px;border-bottom:1px solid var(--line)}
+  .c-head h2{font-family:var(--serif);font-size:23px;color:var(--title)}
+  .c-head h2 span{font-family:var(--latin);color:var(--accent);margin-right:8px;font-size:26px}
+  .tag{font-size:12.5px;font-weight:800;padding:5px 12px;border-radius:999px;background:linear-gradient(135deg,#F7C948,#E9A21F);color:var(--navy)}
+  .c-body{display:grid;grid-template-columns:1.1fr 1fr;gap:0}
+  .stage{display:flex;align-items:center;justify-content:center;gap:22px;padding:48px 24px;background:
+      radial-gradient(400px 260px at 80% 0%,rgba(245,199,107,.35),transparent 65%),var(--cream)}
+  .stage .big{width:120px;height:120px}
+  .info{padding:26px 28px}
+  .info p{font-size:15px;color:var(--ink-2);margin-bottom:14px}
+  .info h4{font-size:14px;color:var(--title);margin:14px 0 6px}
+  .info ul{list-style:none;font-size:14.5px}
+  .info li{padding:3px 0 3px 18px;position:relative}
+  .info li::before{position:absolute;left:0}
+  .pro li::before{content:"＋";color:#2E8B57;font-weight:800}
+  .con li::before{content:"－";color:#A23B3B;font-weight:800}
+
+  /* 워드마크 */
+  .word{display:flex;flex-direction:column;line-height:1.05}
+  .word b{font-family:var(--logo);font-weight:400;font-size:46px;color:var(--title);letter-spacing:.02em}
+  .word small{font-family:var(--latin);font-weight:600;font-size:13px;letter-spacing:.38em;color:var(--accent);margin-top:6px}
+
+  /* 활용 예시 */
+  .uses{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:0;border-top:1px solid var(--line)}
+  .use{padding:20px 24px;border-right:1px solid var(--line)}
+  .use:last-child{border-right:0}
+  .use small{display:block;font-size:12.5px;color:var(--ink-2);margin-bottom:10px;font-weight:600}
+  .hdr{display:flex;align-items:center;gap:10px;height:56px;padding:0 16px;border-radius:12px;background:var(--navy)}
+  .hdr svg{width:30px;height:30px}
+  .hdr b{font-family:var(--logo);font-weight:400;font-size:22px;color:#fff;letter-spacing:.02em}
+  .icons{display:flex;align-items:flex-end;gap:14px}
+  .app{border-radius:22%;display:grid;place-items:center;box-shadow:0 8px 18px -10px rgba(15,30,61,.5);overflow:hidden}
+  .app.l{width:68px;height:68px}.app.m{width:46px;height:46px}
+  .app svg{width:64%;height:64%}
+  .fav{display:flex;align-items:center;gap:12px}
+  .tab{display:flex;align-items:center;gap:8px;background:#E9ECF1;border-radius:10px 10px 0 0;padding:8px 14px;font-size:12.5px;color:#333;width:max-content}
+  .tab svg{width:16px;height:16px}
+  .fav32{width:32px;height:32px}
+
+  /* 비교 · 추천 */
+  .summary{background:var(--navy);color:#fff;border-radius:24px;padding:32px;margin:28px 0 20px}
+  .summary h2{font-family:var(--serif);font-size:24px;margin-bottom:14px;color:var(--gold-2)}
+  table{width:100%;border-collapse:collapse;font-size:14.5px}
+  th,td{padding:12px 10px;border-bottom:1px solid rgba(255,255,255,.1);text-align:center}
+  th:first-child,td:first-child{text-align:left}
+  th{color:var(--gold-2);font-weight:700}
+  .stars{color:var(--gold-2);letter-spacing:1px}
+  .rec{margin-top:18px;padding:16px 18px;border-radius:14px;background:rgba(245,199,107,.12);border:1px solid rgba(245,199,107,.3)}
+  .next{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px 28px;margin-bottom:60px}
+  .next h3{font-family:var(--serif);color:var(--title);margin-bottom:10px}
+  .next ol{margin-left:20px;font-size:15px;color:var(--ink-2)}
+  .next li{padding:3px 0}
+
+  @media (max-width:860px){
+    .c-body,.uses{grid-template-columns:1fr}
+    .use{border-right:0;border-bottom:1px solid var(--line)}
+    .stage{flex-direction:column;gap:14px;padding:36px 20px}
+    .word{align-items:center}
+    .word b{font-size:40px}
+    table{font-size:13px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ 로고 심볼 정의 ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F7DC8E"/><stop offset=".5" stop-color="#E2B04A"/><stop offset="1" stop-color="#A97C25"/>
+    </linearGradient>
+    <linearGradient id="gGoldLine" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#C98A1B"/><stop offset="1" stop-color="#F5C76B"/>
+    </linearGradient>
+  </defs>
+
+  <!-- A. 엽전 -->
+  <symbol id="markA" viewBox="0 0 100 100">
+    <circle cx="50" cy="50" r="46" fill="url(#gGold)"/>
+    <circle cx="50" cy="50" r="38.5" fill="none" stroke="#8E6A1F" stroke-width="2.2" opacity=".55"/>
+    <rect x="33" y="33" width="34" height="34" rx="2" fill="none" stroke="#8E6A1F" stroke-width="2.2" opacity=".55"/>
+    <rect x="39" y="39" width="22" height="22" rx="1.5" style="fill:var(--hole,#0F1E3D)"/>
+    <ellipse cx="34" cy="24" rx="16" ry="7" fill="#fff" opacity=".28" transform="rotate(-30 34 24)"/>
+  </symbol>
+
+  <!-- B. 돈길 (길 끝의 엽전) -->
+  <symbol id="markB" viewBox="0 0 100 100">
+    <path d="M16,92 C16,66 50,70 50,52 C50,38 64,34 70,30" fill="none" stroke="url(#gGoldLine)" stroke-width="15" stroke-linecap="round"/>
+    <path d="M16,92 C16,66 50,70 50,52 C50,38 64,34 70,30" fill="none" style="stroke:var(--dash,#FFF6E6)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="4 6"/>
+    <circle cx="76" cy="24" r="18" fill="url(#gGold)"/>
+    <circle cx="76" cy="24" r="13.5" fill="none" stroke="#8E6A1F" stroke-width="1.6" opacity=".5"/>
+    <rect x="70" y="18" width="12" height="12" rx="1" style="fill:var(--hole,#0F1E3D)"/>
+  </symbol>
+
+  <!-- C. 나침반 엽전 -->
+  <symbol id="markC" viewBox="0 0 100 100">
+    <circle cx="50" cy="50" r="45" fill="none" stroke="url(#gGold)" stroke-width="6"/>
+    <g style="fill:var(--tick,#1B2B52)">
+      <rect x="48" y="9" width="4" height="9" rx="2"/><rect x="48" y="82" width="4" height="9" rx="2"/>
+      <rect x="9" y="48" width="9" height="4" rx="2"/><rect x="82" y="48" width="9" height="4" rx="2"/>
+    </g>
+    <g transform="rotate(45 50 50)">
+      <polygon points="50,14 59,50 41,50" fill="url(#gGold)"/>
+      <polygon points="50,86 59,50 41,50" style="fill:var(--needle,#C9CFD9)"/>
+    </g>
+    <circle cx="50" cy="50" r="11" fill="url(#gGold)"/>
+    <rect x="46" y="46" width="8" height="8" rx="1" style="fill:var(--hole,#0F1E3D)"/>
+  </symbol>
+
+  <!-- D. 인장 (낙관) -->
+  <symbol id="markD" viewBox="0 0 100 100">
+    <rect x="4" y="4" width="92" height="92" rx="12" style="fill:var(--sealbg,#A8432F)"/>
+    <rect x="11" y="11" width="78" height="78" rx="6" fill="none" style="stroke:var(--sealfg,#FFF6E6)" stroke-width="2.2"/>
+    <line x1="50" y1="17" x2="50" y2="83" style="stroke:var(--sealfg,#FFF6E6)" stroke-width="1.2" opacity=".45"/>
+    <line x1="17" y1="50" x2="83" y2="50" style="stroke:var(--sealfg,#FFF6E6)" stroke-width="1.2" opacity=".45"/>
+    <g font-family="Song Myung, serif" font-size="30" text-anchor="middle" style="fill:var(--sealfg,#FFF6E6)">
+      <text x="32" y="43">돈</text><text x="68" y="43">길</text>
+      <text x="32" y="79">찾</text><text x="68" y="79">기</text>
+    </g>
+  </symbol>
+</svg>
+
+<section class="top">
+  <div class="wrap">
+    <div class="eyebrow">LOGO CONCEPTS</div>
+    <h1>돈길찾기 로고 시안</h1>
+    <p>로고 글자는 모두 <b>송명</b> 서체이고, 색상은 사이트와 같은 네이비·골드 계열입니다. 심볼 4가지 안을 실제 쓰임새(헤더, 앱 아이콘, 브라우저 탭)와 함께 비교해 보세요.</p>
+  </div>
+</section>
+
+<main class="wrap">
+
+  <!-- A -->
+  <section class="concept">
+    <div class="c-head"><h2><span>A</span>엽전 (Classic Coin)</h2></div>
+    <div class="c-body">
+      <div class="stage">
+        <svg class="big"><use href="#markA"/></svg>
+        <div class="word"><b>돈길찾기</b><small>DONGIL CHATGI</small></div>
+      </div>
+      <div class="info">
+        <p>가운데 네모 구멍이 뚫린 <b>엽전</b>을 그대로 심볼로 썼습니다. 지금 시안에 들어간 로고를 다듬은 안입니다.</p>
+        <h4>장점</h4><ul class="pro"><li>'돈'이 한눈에 전달됨</li><li>작은 크기에서도 형태가 뚜렷함</li></ul>
+        <h4>단점</h4><ul class="con"><li>흔한 모티프라 차별성이 약함</li><li>'길·찾기'의 의미는 드러나지 않음</li></ul>
+      </div>
+    </div>
+    <div class="uses">
+      <div class="use"><small>사이트 헤더</small><div class="hdr"><svg><use href="#markA"/></svg><b>돈길찾기</b></div></div>
+      <div class="use"><small>앱 아이콘</small><div class="icons">
+        <div class="app l" style="background:var(--navy)"><svg><use href="#markA"/></svg></div>
+        <div class="app m" style="background:var(--cream);--hole:#FFF6E6"><svg><use href="#markA"/></svg></div></div></div>
+      <div class="use"><small>브라우저 탭 · 파비콘</small><div class="fav">
+        <div class="tab"><svg><use href="#markA"/></svg>돈길찾기</div><svg class="fav32"><use href="#markA"/></svg></div></div>
+    </div>
+  </section>
+
+  <!-- B -->
+  <section class="concept" style="border-color:var(--accent);box-shadow:0 20px 40px -24px rgba(201,138,27,.5)">
+    <div class="c-head"><h2><span>B</span>돈길 (Path to Coin)</h2><span class="tag">추천</span></div>
+    <div class="c-body">
+      <div class="stage">
+        <svg class="big" style="--dash:#FFF6E6"><use href="#markB"/></svg>
+        <div class="word"><b>돈길찾기</b><small>DONGIL CHATGI</small></div>
+      </div>
+      <div class="info">
+        <p>굽이진 <b>길</b>이 위로 뻗어 <b>엽전</b>에 닿는 모양입니다. "길을 따라가면 돈이 있다"는 서비스 이름을 그대로 그렸습니다. 길 가운데 점선은 '안내'를 뜻합니다.</p>
+        <h4>장점</h4><ul class="pro"><li>이름(돈 + 길 + 찾기)을 모두 담은 유일한 안</li><li>위로 오르는 방향이라 상승·희망의 느낌</li><li>인생 재물 그래프와 모양이 이어짐</li></ul>
+        <h4>단점</h4><ul class="con"><li>16px 파비콘에서는 점선이 거의 안 보임 (작은 크기용은 점선을 뺀 버전 필요)</li></ul>
+      </div>
+    </div>
+    <div class="uses">
+      <div class="use"><small>사이트 헤더</small><div class="hdr"><svg style="--dash:#0F1E3D"><use href="#markB"/></svg><b>돈길찾기</b></div></div>
+      <div class="use"><small>앱 아이콘</small><div class="icons">
+        <div class="app l" style="background:var(--navy);--dash:#0F1E3D"><svg><use href="#markB"/></svg></div>
+        <div class="app m" style="background:var(--cream);--hole:#FFF6E6;--dash:#FFF6E6"><svg><use href="#markB"/></svg></div></div></div>
+      <div class="use"><small>브라우저 탭 · 파비콘</small><div class="fav">
+        <div class="tab"><svg style="--dash:#E9ECF1"><use href="#markB"/></svg>돈길찾기</div><svg class="fav32" style="--dash:#ffffff"><use href="#markB"/></svg></div></div>
+    </div>
+  </section>
+
+  <!-- C -->
+  <section class="concept">
+    <div class="c-head"><h2><span>C</span>나침반 엽전 (Compass Coin)</h2></div>
+    <div class="c-body">
+      <div class="stage">
+        <svg class="big"><use href="#markC"/></svg>
+        <div class="word"><b>돈길찾기</b><small>DONGIL CHATGI</small></div>
+      </div>
+      <div class="info">
+        <p>나침반 바늘이 <b>오른쪽 위(상승 방향)</b>를 가리키고, 가운데에 엽전 구멍을 넣었습니다. '찾기'와 '방향 안내'를 강조한 안입니다.</p>
+        <h4>장점</h4><ul class="pro"><li>신뢰감 있는 가이드 이미지</li><li>금융·리포트 서비스 느낌과 잘 맞음</li></ul>
+        <h4>단점</h4><ul class="con"><li>'돈'의 느낌은 A·B보다 약함</li><li>선이 많아 작은 크기에서는 복잡해 보임</li></ul>
+      </div>
+    </div>
+    <div class="uses">
+      <div class="use"><small>사이트 헤더</small><div class="hdr" style="--tick:#E2C47A;--needle:#55688F"><svg><use href="#markC"/></svg><b>돈길찾기</b></div></div>
+      <div class="use"><small>앱 아이콘</small><div class="icons">
+        <div class="app l" style="background:var(--navy);--tick:#E2C47A;--needle:#55688F"><svg><use href="#markC"/></svg></div>
+        <div class="app m" style="background:var(--cream);--hole:#FFF6E6"><svg><use href="#markC"/></svg></div></div></div>
+      <div class="use"><small>브라우저 탭 · 파비콘</small><div class="fav">
+        <div class="tab"><svg><use href="#markC"/></svg>돈길찾기</div><svg class="fav32"><use href="#markC"/></svg></div></div>
+    </div>
+  </section>
+
+  <!-- D -->
+  <section class="concept">
+    <div class="c-head"><h2><span>D</span>인장 (Seal)</h2></div>
+    <div class="c-body">
+      <div class="stage">
+        <svg class="big"><use href="#markD"/></svg>
+        <div class="word"><b>돈길찾기</b><small>DONGIL CHATGI</small></div>
+      </div>
+      <div class="info">
+        <p>네 글자를 <b>도장(낙관)</b> 안에 2×2로 배치했습니다. 명리학의 전통과 '보증된 분석'이라는 의미를 담았습니다.</p>
+        <h4>장점</h4><ul class="pro"><li>동양적 품격, 사주 서비스다운 정체성</li><li>리포트 표지·인증 마크로 쓰기 좋음</li></ul>
+        <h4>단점</h4><ul class="con"><li>인주색(적갈색)이 들어가 사이트 색상과 따로 놀 수 있음</li><li>현대적인 금융 리포트 콘셉트와는 거리가 있음</li></ul>
+      </div>
+    </div>
+    <div class="uses">
+      <div class="use"><small>사이트 헤더</small><div class="hdr"><svg><use href="#markD"/></svg><b>돈길찾기</b></div></div>
+      <div class="use"><small>앱 아이콘</small><div class="icons">
+        <div class="app l" style="background:var(--seal)"><svg style="width:84%;height:84%;--sealbg:#A8432F"><use href="#markD"/></svg></div>
+        <div class="app m" style="background:var(--navy)"><svg style="width:84%;height:84%;--sealbg:#0F1E3D;--sealfg:#E2C47A"><use href="#markD"/></svg></div></div></div>
+      <div class="use"><small>브라우저 탭 · 파비콘</small><div class="fav">
+        <div class="tab"><svg><use href="#markD"/></svg>돈길찾기</div><svg class="fav32"><use href="#markD"/></svg></div></div>
+    </div>
+  </section>
+
+  <!-- 비교 -->
+  <section class="summary">
+    <h2>한눈에 비교</h2>
+    <table>
+      <thead><tr><th>기준</th><th>A 엽전</th><th>B 돈길</th><th>C 나침반</th><th>D 인장</th></tr></thead>
+      <tbody>
+        <tr><td>이름과의 연결</td><td class="stars">★★☆</td><td class="stars">★★★</td><td class="stars">★★☆</td><td class="stars">★★★</td></tr>
+        <tr><td>'돈'의 전달력</td><td class="stars">★★★</td><td class="stars">★★★</td><td class="stars">★☆☆</td><td class="stars">★★☆</td></tr>
+        <tr><td>희망·상승 느낌</td><td class="stars">★☆☆</td><td class="stars">★★★</td><td class="stars">★★☆</td><td class="stars">★☆☆</td></tr>
+        <tr><td>작은 크기 가독성</td><td class="stars">★★★</td><td class="stars">★★☆</td><td class="stars">★☆☆</td><td class="stars">★★☆</td></tr>
+        <tr><td>차별성</td><td class="stars">★☆☆</td><td class="stars">★★★</td><td class="stars">★★☆</td><td class="stars">★★☆</td></tr>
+      </tbody>
+    </table>
+    <div class="rec"><b>추천: B 돈길.</b> 서비스 이름을 그대로 그린 유일한 안이고, 위로 오르는 길이 '새벽 황금빛' 히어로와 인생 재물 그래프의 희망적인 분위기와 이어집니다. 인장(D)은 프리미엄 리포트 표지의 '인증 마크'처럼 보조 요소로 함께 쓰는 것도 좋습니다.</div>
+  </section>
+
+  <section class="next">
+    <h3>확정 후 할 일</h3>
+    <ol>
+      <li><b>상표 검색:</b> 특허정보검색서비스(KIPRIS)에서 '돈길', '돈길찾기'와 비슷한 상표가 있는지 확인하기</li>
+      <li><b>글자 윤곽선 변환:</b> 로고 글자를 송명 폰트가 아닌 도형(아웃라인)으로 바꿔서 폰트 없이도 똑같이 보이게 만들기</li>
+      <li><b>파일 정리:</b> SVG·PNG 원본, 작은 크기용 단순 버전(파비콘 16·32px), 흑백 버전, 앱 아이콘 세트 만들기</li>
+      <li><b>사이트에 적용:</b> 메인·결과·상세 페이지 헤더와 파비콘 교체</li>
+    </ol>
+  </section>
+</main>
+</body>
+</html>

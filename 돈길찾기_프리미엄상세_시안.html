@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>프리미엄 리포트 | 돈길찾기</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Song+Myung&family=Cormorant+Garamond:wght@500;600;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  @font-face{font-family:"MaruBuri";font-weight:400;font-display:swap;src:url(https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-Regular.woff2) format("woff2")}
+  @font-face{font-family:"MaruBuri";font-weight:600;font-display:swap;src:url(https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-SemiBold.woff2) format("woff2")}
+  @font-face{font-family:"MaruBuri";font-weight:700 900;font-display:swap;src:url(https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-Bold.woff2) format("woff2")}
+  :root{
+    --navy:#0F1E3D;--title:#1B2B52;--accent:#C98A1B;
+    --gold:#C9A24B;--gold-2:#E2C47A;--gold-soft:rgba(201,162,75,.14);
+    --ivory:#F7F3EA;--ivory-2:#EFE8D8;--ink:#222;--ink-2:#5B5F6B;--line:#E4DCCB;
+    --green:#2E8B57;--red:#A23B3B;
+    --serif:"MaruBuri","Noto Serif KR",serif;--logo:"Song Myung","MaruBuri",serif;--latin:"Cormorant Garamond","MaruBuri",serif;
+    --max:1080px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);background:var(--ivory);line-height:1.65;word-break:keep-all;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;cursor:pointer}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+  .eyebrow{display:inline-block;font-family:var(--latin);font-size:15px;font-weight:700;letter-spacing:.16em;color:var(--accent);margin-bottom:8px}
+  .sec{padding:72px 0}
+  .sec-title{font-family:var(--serif);font-weight:700;font-size:clamp(24px,3.6vw,34px);line-height:1.35;color:var(--title);margin-bottom:10px}
+  .sec-desc{color:var(--ink-2);font-size:15.5px}
+  .center{text-align:center}
+
+  header{position:sticky;top:0;z-index:50;background:rgba(15,30,61,.94);backdrop-filter:blur(10px);border-bottom:1px solid rgba(201,162,75,.18)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:60px;max-width:1120px;margin:0 auto;padding:0 20px}
+  .logo{display:flex;align-items:center;gap:10px;color:#fff;font-family:var(--logo);font-size:23px;letter-spacing:.02em}
+  .logo-mark{width:32px;height:32px;flex:none;display:block;--dash:#0F1E3D;--hole:#0F1E3D}
+  .nav-link{color:rgba(255,255,255,.8);font-size:14px}.nav-link:hover{color:var(--gold-2)}
+
+  /* 상품 선택 탭 */
+  .ptabs{background:#fff;border-bottom:1px solid var(--line)}
+  .ptabs .wrap{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+  .ptabs .wrap::-webkit-scrollbar{display:none}
+  .ptabs button{flex:none;border:0;background:none;padding:15px 16px;font-size:14.5px;font-weight:600;color:var(--ink-2);border-bottom:2.5px solid transparent}
+  .ptabs button.on{color:var(--title);border-color:var(--accent)}
+
+  /* 상품 히어로 */
+  .phero{position:relative;overflow:hidden;padding:56px 0 64px;background:
+     radial-gradient(700px 460px at 92% -10%,rgba(245,199,107,.55),transparent 62%),
+     radial-gradient(500px 340px at -8% 110%,rgba(255,214,160,.5),transparent 65%),
+     linear-gradient(180deg,#FFFBF2 0%,#FFF3DD 60%,#FFE9C7 100%)}
+  .phero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+  .best{display:inline-block;font-size:12.5px;font-weight:800;padding:5px 12px;border-radius:999px;background:linear-gradient(135deg,#F7C948,#E9A21F);color:var(--navy);margin-bottom:14px}
+  .best.hide{display:none}
+  .phero h1{font-family:var(--serif);font-weight:700;font-size:clamp(30px,4.8vw,48px);line-height:1.25;color:var(--title);margin-bottom:14px}
+  .phero h1 em{font-style:normal;color:var(--accent)}
+  .phero .tagline{font-size:17px;color:#4A5470;margin-bottom:22px}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+  .meta span{font-size:13.5px;font-weight:600;padding:6px 12px;border-radius:10px;background:rgba(255,255,255,.75);border:1px solid rgba(201,138,27,.25);color:#6E5520}
+  .price-row{display:flex;align-items:baseline;gap:10px;margin-bottom:20px}
+  .price{font-family:var(--latin);font-size:56px;font-weight:700;line-height:1;color:var(--title)}
+  .price small{font-family:Pretendard,sans-serif;font-size:18px;font-weight:600;margin-left:3px}
+  .price-note{font-size:13.5px;color:var(--ink-2)}
+  .btn-main{display:inline-flex;align-items:center;justify-content:center;height:58px;padding:0 34px;border:0;border-radius:14px;font-size:17px;font-weight:700;color:var(--navy);background:linear-gradient(135deg,#F7C948,#E9A21F);box-shadow:0 10px 24px -8px rgba(233,162,31,.6);transition:transform .15s}
+  .btn-main:hover{transform:translateY(-2px)}
+  .btn-sub{display:inline-flex;align-items:center;height:58px;padding:0 20px;margin-left:8px;border-radius:14px;border:1px solid rgba(27,43,82,.25);color:var(--title);font-weight:600;background:rgba(255,255,255,.6)}
+
+  /* 리포트 표지 목업 */
+  .mock{position:relative;height:400px}
+  .page{position:absolute;width:270px;height:370px;border-radius:14px;background:#fff;box-shadow:0 24px 50px -20px rgba(15,30,61,.4);border:1px solid var(--line)}
+  .page.p3{right:20px;top:30px;transform:rotate(8deg);opacity:.7}
+  .page.p2{right:70px;top:15px;transform:rotate(3deg)}
+  .page.p1{right:130px;top:0;background:var(--navy);color:#fff;padding:30px 26px;display:flex;flex-direction:column;border:0}
+  .p1 .cv-logo{font-family:var(--logo);font-size:17px;color:var(--gold-2)}
+  .p1 .cv-year{font-family:var(--latin);font-size:64px;font-weight:700;color:var(--gold-2);line-height:1;margin-top:auto}
+  .p1 .cv-title{font-family:var(--serif);font-weight:700;font-size:23px;line-height:1.35;margin:10px 0 6px}
+  .p1 .cv-name{font-size:13px;color:rgba(255,255,255,.65)}
+  .p1 .cv-line{height:2px;width:46px;background:var(--gold);margin:18px 0 0}
+  .p1::after{content:"";position:absolute;right:-30px;top:-30px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(245,199,107,.45),transparent 70%)}
+
+  /* 추천 대상 */
+  .recos{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:36px}
+  .reco{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 20px}
+  .reco .ck{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--gold-soft);color:var(--accent);font-weight:800;margin-bottom:12px}
+  .reco p{font-size:15px;font-weight:500}
+
+  /* 목차 */
+  .toc-wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:44px;align-items:start}
+  .toc{list-style:none;counter-reset:ch}
+  .toc li{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+  .toc li::before{counter-increment:ch;content:counter(ch,decimal-leading-zero);font-family:var(--latin);font-size:28px;font-weight:700;color:var(--accent)}
+  .toc b{display:block;font-size:16px;color:var(--title)}
+  .toc small{font-size:13.5px;color:var(--ink-2)}
+  .toc .pg{font-family:var(--latin);font-size:16px;color:var(--ink-2)}
+  .total{margin-top:18px;padding:16px 18px;border-radius:14px;background:var(--navy);color:#fff;display:flex;justify-content:space-between;font-size:15px}
+  .total b{color:var(--gold-2);font-family:var(--latin);font-size:20px}
+
+  /* 미리보기 */
+  .preview{background:var(--navy);color:#fff}
+  .preview .sec-title{color:#fff}.preview .sec-desc{color:rgba(255,255,255,.7)}
+  .pv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}
+  .pv{background:#fff;color:var(--ink);border-radius:18px;padding:20px;position:relative;overflow:hidden;min-height:280px}
+  .pv h4{font-family:var(--serif);font-size:17px;color:var(--title);margin-bottom:12px}
+  .bars{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;align-items:end;height:120px}
+  .bars i{border-radius:4px 4px 0 0;background:linear-gradient(180deg,var(--gold-2),var(--gold))}
+  .bars i.low{background:linear-gradient(180deg,#E7B5B5,var(--red))}
+  .mlabels{display:grid;grid-template-columns:repeat(12,1fr);font-size:10.5px;color:var(--ink-2);text-align:center;margin-top:4px}
+  .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;font-size:12px;text-align:center}
+  .cal span{padding:7px 0;border-radius:6px;background:var(--ivory)}
+  .cal .g{background:rgba(46,139,87,.15);color:var(--green);font-weight:700}
+  .cal .r{background:rgba(162,59,59,.12);color:var(--red);font-weight:700}
+  .legend{display:flex;gap:12px;font-size:12px;color:var(--ink-2);margin-top:10px}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+  .txt-lines div{height:10px;border-radius:5px;background:var(--ivory-2);margin-bottom:9px}
+  .pv-fade{position:absolute;left:0;right:0;bottom:0;height:45%;background:linear-gradient(to bottom,rgba(255,255,255,0),#fff 75%);display:flex;align-items:flex-end;justify-content:center;padding-bottom:16px;font-size:13px;font-weight:600;color:var(--accent)}
+  .quote{font-family:var(--serif);font-size:15px;line-height:1.7;color:var(--title);padding:12px 14px;border-left:3px solid var(--gold);background:var(--ivory);border-radius:0 10px 10px 0;margin-bottom:12px}
+
+  /* 비교표 */
+  .compare{width:100%;border-collapse:separate;border-spacing:0;margin-top:32px;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;font-size:15px}
+  .compare th,.compare td{padding:15px 16px;text-align:center;border-bottom:1px solid var(--line)}
+  .compare tr:last-child td{border-bottom:0}
+  .compare th{background:var(--ivory);font-weight:700;color:var(--title)}
+  .compare td:first-child,.compare th:first-child{text-align:left}
+  .compare .hl{background:rgba(245,199,107,.16)}
+  .compare th.hl{background:var(--navy);color:var(--gold-2)}
+  .y{color:var(--green);font-weight:800}.n{color:#B9BDC5}
+
+  /* 구매 과정 */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px;counter-reset:st}
+  .step{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;position:relative}
+  .step::before{counter-increment:st;content:"STEP " counter(st);font-family:var(--latin);font-weight:700;letter-spacing:.1em;font-size:14px;color:var(--accent)}
+  .step h4{font-size:17px;color:var(--title);margin:6px 0}
+  .step p{font-size:14.5px;color:var(--ink-2)}
+
+  /* FAQ */
+  .faq{max-width:760px;margin:30px auto 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden}
+  .faq summary{list-style:none;padding:18px 20px;font-weight:600;color:var(--title);cursor:pointer;display:flex;justify-content:space-between;gap:12px}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";font-size:20px;line-height:1;color:var(--accent);transition:transform .2s}
+  .faq details[open] summary::after{transform:rotate(45deg)}
+  .faq details p{padding:0 20px 18px;color:var(--ink-2);font-size:15px}
+
+  .notice{max-width:760px;margin:28px auto 0;padding:20px 22px;border-radius:14px;background:var(--ivory-2);font-size:13.5px;color:var(--ink-2)}
+  .notice b{color:var(--ink)}
+  .notice ul{margin:8px 0 0 18px}
+
+  footer{background:#0A1530;color:rgba(255,255,255,.5);font-size:12.5px;text-align:center;padding:28px 20px 110px}
+
+  /* 하단 고정 구매 바 */
+  .buy-bar{position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(255,255,255,.97);backdrop-filter:blur(8px);border-top:1px solid var(--line);box-shadow:0 -10px 30px -16px rgba(15,30,61,.3);padding:12px 20px calc(12px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .3s}
+  .buy-bar.show{transform:none}
+  .buy-bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px}
+  .buy-info small{display:block;font-size:12.5px;color:var(--ink-2)}
+  .buy-info b{font-size:15.5px;color:var(--title)}
+  .buy-info .bp{font-family:var(--latin);font-size:22px;font-weight:700;color:var(--accent);margin-left:6px}
+  .buy-bar .btn-main{height:50px;padding:0 26px;font-size:16px;flex:none}
+
+  /* 주문 확인 시트 */
+  .sheet-bg{position:fixed;inset:0;background:rgba(15,30,61,.5);z-index:80;opacity:0;pointer-events:none;transition:opacity .25s}
+  .sheet-bg.open{opacity:1;pointer-events:auto}
+  .sheet{position:fixed;left:50%;bottom:0;transform:translate(-50%,105%);width:min(520px,100%);background:#fff;border-radius:22px 22px 0 0;z-index:81;padding:26px 22px calc(22px + env(safe-area-inset-bottom));transition:transform .3s}
+  .sheet.open{transform:translate(-50%,0)}
+  .sheet h3{font-family:var(--serif);font-size:21px;color:var(--title);margin-bottom:14px}
+  .srow{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+  .srow span{color:var(--ink-2)}
+  .srow b{text-align:right}
+  .srow.total-row b{font-family:var(--latin);font-size:26px;color:var(--accent)}
+  .pay{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:16px 0}
+  .pay label{display:flex;align-items:center;justify-content:center;height:48px;border:1px solid var(--line);border-radius:12px;font-size:14.5px;font-weight:600;cursor:pointer}
+  .pay input{display:none}
+  .pay input:checked+label{border-color:var(--navy);background:var(--navy);color:#fff}
+  .agree{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;color:var(--ink-2);margin-bottom:14px;cursor:pointer}
+  .agree input{margin-top:3px;accent-color:var(--navy);width:16px;height:16px;flex:none}
+  .sheet .btn-main{width:100%}
+  .sheet .btn-main:disabled{opacity:.45;cursor:not-allowed;transform:none}
+  .edit-link{font-size:13px;color:var(--accent);text-decoration:underline;margin-left:6px}
+
+  .toast{position:fixed;left:50%;bottom:100px;transform:translate(-50%,20px);opacity:0;background:var(--navy);color:#fff;padding:12px 20px;border-radius:999px;font-size:14px;transition:.3s;pointer-events:none;z-index:99;white-space:nowrap}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  @media (max-width:900px){
+    .phero-grid,.toc-wrap{grid-template-columns:1fr}
+    .mock{height:330px;max-width:420px;margin:0 auto;width:100%}
+    .page{width:220px;height:300px}
+    .page.p1{right:auto;left:calc(50% - 150px)}
+    .page.p2{right:calc(50% - 170px)}.page.p3{right:calc(50% - 190px)}
+    .recos{grid-template-columns:repeat(2,1fr)}
+    .pv-grid,.steps{grid-template-columns:1fr}
+  }
+  @media (max-width:640px){
+    .sec{padding:56px 0}
+    .phero{padding:40px 0 48px}
+    .btn-sub{display:none}
+    .recos{grid-template-columns:1fr 1fr;gap:10px}
+    .reco{padding:16px}
+    .reco p{font-size:14px}
+    .compare{font-size:13.5px}
+    .compare th,.compare td{padding:12px 8px}
+    .buy-info small{display:none}
+  }
+  .reveal{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<!-- 로고 심볼 B안: 돈길 (길 끝의 엽전) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="logoGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7DC8E"/><stop offset=".5" stop-color="#E2B04A"/><stop offset="1" stop-color="#A97C25"/></linearGradient>
+    <linearGradient id="logoGoldLine" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#C98A1B"/><stop offset="1" stop-color="#F5C76B"/></linearGradient>
+  </defs>
+  <symbol id="logoB" viewBox="0 0 100 100">
+    <path d="M16,92 C16,66 50,70 50,52 C50,38 64,34 70,30" fill="none" stroke="url(#logoGoldLine)" stroke-width="15" stroke-linecap="round"/>
+    <path d="M16,92 C16,66 50,70 50,52 C50,38 64,34 70,30" fill="none" style="stroke:var(--dash,#0F1E3D)" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="4 6"/>
+    <circle cx="76" cy="24" r="18" fill="url(#logoGold)"/>
+    <circle cx="76" cy="24" r="13.5" fill="none" stroke="#8E6A1F" stroke-width="1.6" opacity=".5"/>
+    <rect x="70" y="18" width="12" height="12" rx="1" style="fill:var(--hole,#0F1E3D)"/>
+  </symbol>
+</svg>
+
+
+<header>
+  <div class="nav">
+    <a href="돈길찾기_메인페이지_시안.html" class="logo"><svg class="logo-mark" aria-hidden="true"><use href="#logoB"/></svg>돈길찾기</a>
+    <a href="돈길찾기_메인페이지_시안.html#premium" class="nav-link">← 전체 상품</a>
+  </div>
+</header>
+
+<nav class="ptabs">
+  <div class="wrap" id="ptabs">
+    <button type="button" data-p="basic">기본 재물 리포트</button>
+    <button type="button" data-p="year">올해 금전운 정밀 분석</button>
+    <button type="button" data-p="biz">사업·투자 궁합</button>
+  </div>
+</nav>
+
+<!-- 상품 히어로 -->
+<section class="phero" id="top">
+  <div class="wrap phero-grid">
+    <div>
+      <span class="best" id="pBest">가장 많이 선택</span>
+      <span class="eyebrow" style="display:block">PREMIUM REPORT</span>
+      <h1 id="pTitle"></h1>
+      <p class="tagline" id="pTagline"></p>
+      <div class="meta" id="pMeta"></div>
+      <div class="price-row">
+        <div class="price" id="pPrice"></div>
+        <div class="price-note">1회 결제 · 평생 다시 보기</div>
+      </div>
+      <button class="btn-main" type="button" data-buy>리포트 받기</button>
+      <a href="#toc" class="btn-sub">목차 보기</a>
+    </div>
+    <div class="mock" aria-hidden="true">
+      <div class="page p3"></div>
+      <div class="page p2"></div>
+      <div class="page p1">
+        <div class="cv-logo" style="display:flex;align-items:center;gap:7px"><svg class="logo-mark" style="width:24px;height:24px" aria-hidden="true"><use href="#logoB"/></svg>돈길찾기</div>
+        <div class="cv-year" id="cvYear"></div>
+        <div class="cv-title" id="cvTitle"></div>
+        <div class="cv-name" id="cvName"></div>
+        <div class="cv-line"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 이런 분께 추천 -->
+<section class="sec">
+  <div class="wrap center">
+    <span class="eyebrow">FOR YOU</span>
+    <h2 class="sec-title reveal">이런 분께 추천해요</h2>
+    <div class="recos" id="pRecos"></div>
+  </div>
+</section>
+
+<!-- 목차 -->
+<section class="sec" id="toc" style="background:#fff">
+  <div class="wrap toc-wrap">
+    <div class="reveal">
+      <span class="eyebrow">CONTENTS</span>
+      <h2 class="sec-title">리포트에<br>이런 내용이 담겨요</h2>
+      <p class="sec-desc" id="pTocDesc"></p>
+    </div>
+    <div class="reveal">
+      <ol class="toc" id="pToc"></ol>
+      <div class="total"><span>총 분량</span><b id="pPages"></b></div>
+    </div>
+  </div>
+</section>
+
+<!-- 미리보기 -->
+<section class="sec preview">
+  <div class="wrap">
+    <span class="eyebrow">PREVIEW</span>
+    <h2 class="sec-title reveal">리포트 미리보기</h2>
+    <p class="sec-desc reveal">실제 리포트는 내 사주에 맞춰 작성됩니다. 아래는 예시 화면이에요.</p>
+    <div class="pv-grid">
+      <div class="pv reveal">
+        <h4>📊 월별 재물 흐름</h4>
+        <div class="bars"><i style="height:38%"></i><i style="height:52%"></i><i style="height:70%"></i><i style="height:58%"></i><i class="low" style="height:30%"></i><i style="height:82%"></i><i style="height:94%"></i><i style="height:66%"></i><i class="low" style="height:34%"></i><i style="height:55%"></i><i style="height:63%"></i><i style="height:78%"></i></div>
+        <div class="mlabels"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span></div>
+        <div class="legend"><span><i style="background:var(--gold)"></i>재물 상승</span><span><i style="background:var(--red)"></i>지출 주의</span></div>
+        <div class="pv-fade">전체 내용은 리포트에서</div>
+      </div>
+      <div class="pv reveal">
+        <h4>📅 투자·계약 타이밍 달력</h4>
+        <div class="cal">
+          <span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span>
+          <span>1</span><span class="g">2</span><span>3</span><span>4</span><span class="r">5</span><span>6</span><span>7</span>
+          <span>8</span><span>9</span><span class="g">10</span><span>11</span><span>12</span><span>13</span><span class="g">14</span>
+          <span>15</span><span class="r">16</span><span>17</span><span>18</span><span>19</span><span class="g">20</span><span>21</span>
+          <span>22</span><span>23</span><span>24</span><span class="r">25</span><span>26</span><span>27</span><span>28</span>
+        </div>
+        <div class="legend"><span><i style="background:var(--green)"></i>좋은 날</span><span><i style="background:var(--red)"></i>피할 날</span></div>
+        <div class="pv-fade">전체 내용은 리포트에서</div>
+      </div>
+      <div class="pv reveal">
+        <h4>✍️ 맞춤 조언</h4>
+        <div class="quote">"7월은 묶여 있던 재물이 풀리는 시기입니다. 미뤄둔 계약이나 정산을 이때 마무리하세요."</div>
+        <div class="txt-lines"><div></div><div style="width:90%"></div><div style="width:75%"></div><div></div><div style="width:60%"></div></div>
+        <div class="pv-fade">전체 내용은 리포트에서</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 무료 vs 프리미엄 비교 -->
+<section class="sec">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow">COMPARE</span>
+      <h2 class="sec-title reveal">무료 결과와 무엇이 다른가요?</h2>
+    </div>
+    <table class="compare reveal">
+      <thead><tr><th>항목</th><th>무료 결과</th><th class="hl" id="cmpHead">프리미엄</th></tr></thead>
+      <tbody id="cmpBody"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 구매 과정 -->
+<section class="sec" style="background:#fff">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow">HOW IT WORKS</span>
+      <h2 class="sec-title reveal">결제 후 바로 받아보세요</h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><h4>사주 정보 확인</h4><p>무료 분석 때 입력한 정보가 자동으로 들어가요. 다른 사람 것도 볼 수 있어요.</p></div>
+      <div class="step reveal"><h4>간편 결제</h4><p>카드, 카카오페이, 네이버페이, 토스페이로 결제할 수 있어요.</p></div>
+      <div class="step reveal"><h4>즉시 열람 · 평생 보관</h4><p>결제 즉시 리포트가 열리고, 마이페이지에서 언제든 다시 볼 수 있어요.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow">FAQ</span>
+      <h2 class="sec-title reveal">자주 묻는 질문</h2>
+    </div>
+    <div class="faq reveal">
+      <details><summary>태어난 시간을 몰라도 볼 수 있나요?</summary><p>네, 볼 수 있습니다. 시간 없이 연·월·일 기준으로 분석하며, 시간이 필요한 일부 항목은 리포트에 따로 안내해 드려요.</p></details>
+      <details><summary>무료 결과와 내용이 겹치지 않나요?</summary><p>무료 결과는 요약본입니다. 프리미엄 리포트는 월별 흐름, 구체적인 시기, 맞춤 조언까지 훨씬 깊게 다룹니다.</p></details>
+      <details><summary>리포트는 어떻게 받나요?</summary><p>결제 즉시 화면에서 바로 열람할 수 있고, 마이페이지 '구매 리포트 보관함'에 평생 보관됩니다. PDF로 저장할 수도 있어요.</p></details>
+      <details><summary>가족이나 지인의 리포트도 살 수 있나요?</summary><p>네. 결제할 때 사주 정보를 바꿔 입력하면 됩니다. 선물하기 기능도 준비 중이에요.</p></details>
+      <details><summary>환불이 되나요?</summary><p>디지털 콘텐츠 특성상 리포트를 열람한 뒤에는 환불이 어렵습니다. 결제 후 열람 전이라면 고객센터를 통해 환불받으실 수 있어요.</p></details>
+    </div>
+    <div class="notice reveal">
+      <b>유의사항</b>
+      <ul>
+        <li>본 리포트는 명리학에 기반한 참고 정보이며, 투자·재무 판단의 근거가 될 수 없습니다.</li>
+        <li>입력한 생년월일시가 정확하지 않으면 결과가 달라질 수 있습니다.</li>
+        <li>디지털 콘텐츠 특성상 열람 후에는 청약철회(환불)가 제한됩니다.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 돈길찾기 · 이용약관 · 개인정보처리방침 · 환불 정책 · 고객센터</footer>
+
+<!-- 하단 고정 구매 바 -->
+<div class="buy-bar" id="buyBar">
+  <div class="wrap">
+    <div class="buy-info"><small>선택한 리포트</small><b id="barName"></b><span class="bp" id="barPrice"></span></div>
+    <button class="btn-main" type="button" data-buy>리포트 받기</button>
+  </div>
+</div>
+
+<!-- 주문 확인 시트 -->
+<div class="sheet-bg" id="sheetBg"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <h3 id="sheetTitle">주문 확인</h3>
+  <div class="srow"><span>리포트</span><b id="sName"></b></div>
+  <div class="srow"><span>사주 정보</span><b><span id="sSaju"></span><a href="돈길찾기_메인페이지_시안.html#start" class="edit-link">변경</a></b></div>
+  <div class="srow total-row"><span>결제 금액</span><b id="sPrice"></b></div>
+  <div class="pay">
+    <input type="radio" name="pay" id="pay1" checked><label for="pay1">💳 신용·체크카드</label>
+    <input type="radio" name="pay" id="pay2"><label for="pay2">카카오페이</label>
+    <input type="radio" name="pay" id="pay3"><label for="pay3">네이버페이</label>
+    <input type="radio" name="pay" id="pay4"><label for="pay4">토스페이</label>
+  </div>
+  <label class="agree"><input type="checkbox" id="agree"> 디지털 콘텐츠 특성상 열람 후 환불이 제한되는 것에 동의하며, 주문 내용을 확인했습니다. (필수)</label>
+  <button class="btn-main" type="button" id="payBtn" disabled>결제하기</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  const PRODUCTS = {
+    basic: {
+      name:'기본 재물 리포트', title:'평생 <em>재물 지도</em>를<br>한 권에 담았습니다', price:9900, best:false,
+      tagline:'타고난 재물 그릇부터 인생 전체의 돈 흐름까지, 나의 평생 돈길을 정리해 드려요.',
+      meta:['📄 약 25페이지','⏱️ 결제 즉시 열람','📱 모바일·PDF'],
+      cover:['LIFE','평생 재물 리포트'],
+      recos:['내가 어떤 재물 그릇인지 정확히 알고 싶은 분','인생에서 돈이 가장 많이 들어오는 시기가 궁금한 분','나에게 맞는 직업·업종을 찾는 분','재물운을 높이는 생활 습관이 궁금한 분'],
+      tocDesc:'무료 결과의 요약을 넘어, 평생의 재물 흐름을 장별로 깊이 있게 풀어 드립니다.',
+      toc:[['재물 그릇 정밀 분석','타고난 재물 규모와 지키는 힘',4],['돈 버는 방식','주·보조 유형과 추천 업종',4],['평생 대운 재물 흐름','10년 단위 전 생애 그래프와 해설',7],['돈 새는 구멍과 대처법','손재 시기와 예방 습관',4],['나만의 재물 개운법','용신 기반 색·방향·습관',3],['종합 조언','지금 바로 할 일 3가지',3]],
+      cmp:[['재물 그릇 등급','요약','정밀 분석 + 근거'],['돈 버는 유형','주 유형만','주·보조 유형 + 업종 10개'],['대운 흐름','그래프','10년 단위 상세 해설'],['손재 시기','2개 요약','시기별 대처법'],['월별 흐름','✕','✕'],['PDF 저장','✕','○']]
+    },
+    year: {
+      name:'올해 금전운 정밀 분석', title:'2027년, <em>돈이 들어오는 달</em>을<br>미리 알려드려요', price:14900, best:true,
+      tagline:'월별 재물 흐름과 투자·지출 타이밍까지, 올 한 해의 돈 계획을 세워 드려요.',
+      meta:['📄 약 35페이지','📅 1~12월 월별 분석','⏱️ 결제 즉시 열람','📦 기본 리포트 포함'],
+      cover:['2027','올해 금전운 정밀 분석'],
+      recos:['올해 이직·창업·투자를 계획 중인 분','언제 돈을 쓰고 언제 아껴야 할지 궁금한 분','큰 계약이나 지출을 앞둔 분','작년보다 더 나은 한 해를 준비하는 분'],
+      tocDesc:'2027년 정미년의 기운과 내 사주를 맞춰 보고, 달마다 무엇을 해야 할지 구체적으로 알려 드립니다.',
+      toc:[['2027년 재물운 총평','정미년이 내 사주에 미치는 영향',4],['월별 재물 흐름','1~12월 재물 그래프와 해설',12],['투자·계약 타이밍','좋은 달과 피할 달',5],['지출·손재 주의 시기','조심할 시기와 대처법',4],['올해의 재물 개운법','올해만의 행운 색·방향·습관',3],['기본 재물 리포트','평생 재물 흐름 요약 포함',7]],
+      cmp:[['올해 재물운','한 줄 요약','총평 + 영향 분석'],['월별 흐름','✕','1~12월 그래프 + 해설'],['투자·계약 타이밍','✕','○'],['손재 주의 시기','2개 요약','월별 상세 + 대처법'],['평생 재물 흐름','그래프','○ (기본 리포트 포함)'],['PDF 저장','✕','○']]
+    },
+    biz: {
+      name:'사업·투자 궁합', title:'함께하면 <em>돈이 되는 사람</em>,<br>사주로 확인하세요', price:19900, best:false,
+      tagline:'동업자와의 재물 궁합, 나에게 맞는 업종, 사업을 시작하고 키울 시기까지 알려 드려요.',
+      meta:['📄 약 30페이지','👥 2인 사주 분석','⏱️ 결제 즉시 열람'],
+      cover:['BIZ','사업·투자 궁합 리포트'],
+      recos:['동업이나 공동 투자를 앞둔 분','창업 업종을 고민 중인 분','사업 확장 시기를 정하려는 분','파트너와의 역할 분담이 고민인 분'],
+      tocDesc:'두 사람의 사주를 함께 보고, 재물 관점에서 서로에게 어떤 영향을 주는지 분석합니다.',
+      toc:[['두 사람의 재물 궁합','함께할 때 재물이 커지는지',6],['역할 분담 가이드','누가 무엇을 맡으면 좋은지',5],['업종 적합도','10개 업종별 적합 점수',6],['사업 시작·확장 시기','향후 5년 타이밍',6],['주의할 갈등 포인트','돈 문제로 부딪히는 지점',4],['계약 전 체크리스트','궁합 기반 점검 항목',3]],
+      cmp:[['궁합 분석','✕','2인 재물 궁합'],['업종 적합도','✕','10개 업종 점수'],['사업 시기','✕','향후 5년'],['역할 분담','✕','○'],['갈등 포인트','✕','○'],['PDF 저장','✕','○']]
+    }
+  };
+
+  const $ = id => document.getElementById(id);
+  const won = n => n.toLocaleString('ko-KR');
+  const q = new URLSearchParams(location.search);
+  const userName = (q.get('name') || '').slice(0,20);
+  const userBirth = q.get('birth') || '';
+  let current = PRODUCTS[q.get('p')] ? q.get('p') : 'year';
+
+  function render(key){
+    const p = PRODUCTS[key]; current = key;
+    document.title = `${p.name} | 돈길찾기`;
+    $('pBest').classList.toggle('hide', !p.best);
+    $('pTitle').innerHTML = p.title;
+    $('pTagline').textContent = p.tagline;
+    $('pMeta').innerHTML = p.meta.map(m => `<span>${m}</span>`).join('');
+    $('pPrice').innerHTML = `${won(p.price)}<small>원</small>`;
+    $('cvYear').textContent = p.cover[0];
+    $('cvTitle').textContent = p.cover[1];
+    $('cvName').textContent = userName ? `${userName}님을 위한 리포트` : 'OOO님을 위한 리포트';
+    $('pRecos').innerHTML = p.recos.map(r => `<div class="reco"><div class="ck">✓</div><p>${r}</p></div>`).join('');
+    $('pTocDesc').textContent = p.tocDesc;
+    $('pToc').innerHTML = p.toc.map(([t,s,pg]) => `<li><div><b>${t}</b><small>${s}</small></div><span class="pg">${pg}p</span></li>`).join('');
+    $('pPages').textContent = `약 ${p.toc.reduce((a,c)=>a+c[2],0)}페이지`;
+    $('cmpHead').textContent = p.name;
+    const cell = v => v==='✕' ? '<span class="n">✕</span>' : v==='○' ? '<span class="y">○</span>' : v;
+    $('cmpBody').innerHTML = p.cmp.map(([a,b,c]) => `<tr><td>${a}</td><td>${cell(b)}</td><td class="hl">${cell(c)}</td></tr>`).join('');
+    $('barName').textContent = p.name;
+    $('barPrice').textContent = won(p.price) + '원';
+    document.querySelectorAll('#ptabs button').forEach(b => b.classList.toggle('on', b.dataset.p === key));
+    const u = new URL(location.href); u.searchParams.set('p', key); history.replaceState(null, '', u);
+  }
+  document.querySelectorAll('#ptabs button').forEach(b => b.addEventListener('click', () => { render(b.dataset.p); window.scrollTo({top:0, behavior:'smooth'}); }));
+  render(current);
+
+  // 등장 애니메이션
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // 하단 구매 바: 상단 히어로를 지나면 표시
+  new IntersectionObserver(([e]) => $('buyBar').classList.toggle('show', !e.isIntersecting)).observe($('top'));
+
+  // 주문 확인 시트
+  const sheet = $('sheet'), bg = $('sheetBg'), agree = $('agree'), payBtn = $('payBtn');
+  function openSheet(){
+    const p = PRODUCTS[current];
+    $('sName').textContent = p.name;
+    $('sSaju').textContent = userName ? `${userName} · ${userBirth}` : '입력 필요';
+    $('sPrice').textContent = won(p.price) + '원';
+    agree.checked = false; payBtn.disabled = true;
+    sheet.classList.add('open'); bg.classList.add('open');
+  }
+  function closeSheet(){ sheet.classList.remove('open'); bg.classList.remove('open'); }
+  document.querySelectorAll('[data-buy]').forEach(b => b.addEventListener('click', openSheet));
+  bg.addEventListener('click', closeSheet);
+  addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
+  agree.addEventListener('change', () => payBtn.disabled = !agree.checked);
+  payBtn.addEventListener('click', () => {
+    if (!userName) { showToast('먼저 사주 정보를 입력해 주세요'); setTimeout(()=>location.href='돈길찾기_메인페이지_시안.html#start', 900); return; }
+    closeSheet(); showToast('결제(PG) 연동은 개발 단계에서 연결됩니다');
+  });
+
+  const toast = $('toast'); let tt;
+  function showToast(m){ toast.textContent = m; toast.classList.add('show'); clearTimeout(tt); tt = setTimeout(()=>toast.classList.remove('show'), 2200); }
+</script>
+</body>
+</html>
